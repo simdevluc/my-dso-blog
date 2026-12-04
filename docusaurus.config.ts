@@ -105,6 +105,10 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
+              label: 'Overview',
+              to: '/docs/projects/overview',
+            },
+            {
               label: 'Tutorial',
               to: '/docs/guides/intro',
             },
