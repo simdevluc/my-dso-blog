@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1f3b"/>
+      <stop offset="1" stop-color="#0d1024"/>
+    </linearGradient>
+    <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff3d2e"/>
+      <stop offset="0.55" stop-color="#ff8a1f"/>
+      <stop offset="1" stop-color="#ffd23f"/>
+    </linearGradient>
+    <linearGradient id="loop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fc8ff"/>
+      <stop offset="1" stop-color="#7b6cff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+
+  <!-- DevOps infinity loop the phoenix rises from -->
+  <path d="M128 196 C108 172, 70 172, 70 196 C70 220, 108 220, 128 196 C148 172, 186 172, 186 196 C186 220, 148 220, 128 196 Z"
+        fill="none" stroke="url(#loop)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Phoenix -->
+  <g fill="url(#fire)">
+    <!-- left wing -->
+    <path d="M122 120 C98 112, 66 92, 44 56 C62 64, 72 64, 80 62 C70 54, 66 46, 64 36 C82 52, 98 58, 108 60 C102 50, 100 42, 102 32 C114 56, 124 80, 128 104 Z"/>
+    <!-- right wing -->
+    <path d="M134 120 C158 112, 190 92, 212 56 C194 64, 184 64, 176 62 C186 54, 190 46, 192 36 C174 52, 158 58, 148 60 C154 50, 156 42, 154 32 C142 56, 132 80, 128 104 Z"/>
+    <!-- body + tail flame -->
+    <path d="M128 70 C152 84, 154 116, 142 138 C136 150, 158 160, 156 184 C148 172, 140 168, 136 176 C132 184, 130 190, 128 196 C126 190, 124 184, 120 176 C116 168, 108 172, 100 184 C98 160, 120 150, 114 138 C102 116, 104 84, 128 70 Z"/>
+    <!-- head -->
+    <circle cx="128" cy="66" r="11"/>
+    <!-- crest -->
+    <path d="M124 57 C120 46, 124 38, 130 32 C128 42, 134 46, 134 56 Z"/>
+  </g>
+  <!-- beak + eye -->
+  <path d="M136 64 L148 68 L136 71 Z" fill="#ffd23f"/>
+  <circle cx="131" cy="64" r="2.6" fill="#0d1024"/>
+</svg>

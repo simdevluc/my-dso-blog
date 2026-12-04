@@ -82,7 +82,7 @@ const config: Config = {
       title: 'Home',
       logo: {
         alt: 'My Site Logo',
-        src: 'img/logo.svg',
+        src: 'img/phoenix-icon.svg',
       },
       items: [
         {
