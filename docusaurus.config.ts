@@ -9,8 +9,8 @@ dotenvconfig();
 const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true')
 
 const config: Config = {
-  tagline: 'Dinosaurs are cool',
   title: 'My Dev(Sec)Ops Blog',
+  tagline: 'Project Phoenix',
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
