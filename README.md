@@ -9,6 +9,9 @@
     4.  [Deployment](#deployment)
         1.  [Deploy to Github Pages](#deploy-to-github-pages)
         2.  [Deploying using NGINX](#deploying-using-nginx)
+    5.  [For Emacs Users](#for-emacs-users)
+        1.  [Move org files into dedicated org directory](#org1f127ea)
+        2.  [Conversion](#conversion)
 
 
 <a id="my-dev(sec)ops-blog"></a>
@@ -140,4 +143,32 @@ way to build the website and push to the `gh-pages` branch.
 
 To deploy the site using NGINX and Docker, follow this
 [guide](./docs/guides/deploy-docusaurus-with-docker-and-nginx.md)
+
+
+<a id="for-emacs-users"></a>
+
+## For Emacs Users
+
+If you are an emacs user, you can of course write your content in org-mode.
+
+For now, create your org file right next to the markdown file. Docusaurus ignores all non-markdown files.
+Later, when the repository grows we should move them to a dedicated `org` directory.
+
+
+<a id="org1f127ea"></a>
+
+### TODO Move org files into dedicated org directory
+
+
+<a id="conversion"></a>
+
+### Conversion
+
+-   To convert your org file to markdown run:
+    `M-x org-export-dispatch m o`
+
+-   In case you have a markdown template, you can convert the markdown org using [pandoc](<https://pandoc.org/index.html>):
+    `pandoc -f markdown -t org -o <file.org>`
+    
+    or using [pandoc-mode](<https://joostkremers.github.io/pandoc-mode/>) within emacs.
 
