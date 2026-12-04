@@ -120,7 +120,11 @@ const config: Config = {
             {
               label: 'GitHub',
               href: gitRepositoryURL,
-            }
+            },
+            {
+              label: 'Tamplate',
+              href: 'https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template',
+            },
           ],
         },
       ],
