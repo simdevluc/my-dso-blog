@@ -77,6 +77,9 @@ New content can be added as follows:
 
 ## Deployment
 
+This docusaurus project is configured so that changes pushed to the `main` repository are automatically published to the [GitHub Page](https://docs.github.com/en/pages) [my-dso-blog](https://simdevluc.github.io/my-dso-blog/) via [GitHub Actions](https://docs.github.com/en/actions).
+
+
 ### Deploy to Github Pages
 
 To deploy using SSH:
@@ -84,6 +87,10 @@ To deploy using SSH:
 ```
 $ USE_SSH=true npm run deploy
 ```
+
+**Note:**
+If you have checked out the repository via SSH, `USE_SSH` is automatically inferred to `true`.
+> https://docusaurus.io/docs/2.x/deployment#environment-settings
 
 To deploy without using SSH, run:
 
