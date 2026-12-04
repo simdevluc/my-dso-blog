@@ -1,6 +1,6 @@
 * My Dev(Sec)Ops Blog
 :PROPERTIES:
-:CUSTOM_ID: my-devsecops-blog
+:CUSTOM_ID: my-dev(sec)ops-blog
 :END:
 This website is built using [[https://docusaurus.io/][Docusaurus]], a
 modern static website generator.
@@ -37,9 +37,11 @@ NGINX.
 :PROPERTIES:
 :CUSTOM_ID: prerequisites
 :END:
+
 - [[https://nodejs.org/][Node.js]] (v24 or later recommended)
 - [[https://www.docker.com/products/docker-desktop][Docker]] (only
   required if [[#deploying-using-nginx][deploying using NGINX]])
+
 
 1. Installation
 
