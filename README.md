@@ -1,4 +1,4 @@
-# My Developer Blog
+# My Dev(Sec)Ops Blog
 
 This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
 
@@ -8,7 +8,7 @@ This repository hosts a developer blog built with Docusaurus. It includes tools 
 
 ## Table of Contents
 
-- [My Developer Blog](#my-developer-blog)
+- [My Dev(Sec)Ops Blog](#my-dev(sec)ops-blog)
   - [Repository Description](#repository-description)
   - [Table of Contents](#table-of-contents)
   - [Quickstart](#quickstart)
