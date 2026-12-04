@@ -7,6 +7,7 @@ dotenvconfig();
 
 /* TODO: change to read configuration from environment */
 const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true')
+const gitRepositoryURL = String(process.env.GIT_REPOSITORY_URL ?? "https://github.com/simdevluc/my-dso-blog")
 
 const config: Config = {
   title: 'My Dev(Sec)Ops Blog',
