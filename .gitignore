@@ -22,6 +22,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Pandoc
+*.native.pandoc
+
 # Created by https://www.toptal.com/developers/gitignore/api/emacs
 # Edit at https://www.toptal.com/developers/gitignore?templates=emacs
 
@@ -74,6 +77,5 @@ flycheck_*.el
 
 # network security
 /network-security.data
-
 
 # End of https://www.toptal.com/developers/gitignore/api/emacs
