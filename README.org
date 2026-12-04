@@ -15,20 +15,6 @@ web content. The software supports rapid local development, customizable
 theming, and seamless deployment to platforms like GitHub Pages or
 NGINX.
 
-** Table of Contents
-:PROPERTIES:
-:CUSTOM_ID: table-of-contents
-:END:
-- [[#my-dev(sec)ops-blog][My Dev(Sec)Ops Blog]]
-  - [[#repository-description][Repository Description]]
-  - [[#table-of-contents][Table of Contents]]
-  - [[#quickstart][Quickstart]]
-    - [[#prerequisites][Prerequisites]]
-  - [[#repository-structure][Repository Structure]]
-  - [[#deployment][Deployment]]
-    - [[#deploy-to-github-pages][Deploy to Github Pages]]
-    - [[#deploying-using-nginx][Deploying using NGINX]]
-
 ** Quickstart
 :PROPERTIES:
 :CUSTOM_ID: quickstart
