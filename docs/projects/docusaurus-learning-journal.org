@@ -14,3 +14,27 @@ For the students, it serves as a logbook of their projects and to document their
 Later on, this can be used as a starting point for a personal blog, which can be used in one's resume.
 
 This is a step-by-step guide on how to set up the "Docusaurus Learning Journal" based on the Developer Akademie's [[https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template][template repository]].
+
+** Prerequisites
+
+- GitHub Account with an SSH key configured.
+  - [[https://github.com][github.com]]
+  - [[https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account][Adding a new SSH key to your GitHub account (GitHub Doc)]]
+  - [[https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens][Personal access token]]
+    To use [[https://docs.github.com/en/rest][GitHub's REST API]]
+
+*** For Emacs Users
+If you are an emacs user you can download the [[file:docusaurus-learning-journal.org][org file]] of this manual.
+
+In the fashion of [[https://en.wikipedia.org/wiki/Literate_programming][literate programming]], the org file provides [[https://orgmode.org/worg/org-contrib/babel/index.html][Babel]] code blocks which can be executed within the documentation to follow the steps in the manual, similar to [[https://en.wikipedia.org/wiki/Project_Jupyter#Jupyter_Notebook][jupyter notebooks]].
+
+- Emacs v30.2
+  > https://github.com/d12frosted/homebrew-emacs-plus
+- Doom v2.24
+  > https://github.com/doomemacs/core
+- verb (HTTP client used for accessing GitHub's REST API)
+
+  [[https://github.com/federicotdn/verb][github.com/federicotdn/verb]]
+- pandoc (to convert org to markdown files)
+
+  [[https://github.com/jgm/pandoc][github.com/jgm/pandoc]]
