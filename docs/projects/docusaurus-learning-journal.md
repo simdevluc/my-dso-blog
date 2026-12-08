@@ -130,7 +130,7 @@ First, we need to set up the repository and the feature branch.
 
 3.  Create the environment file
 
-    The repository already contains an [example.env](~/projects/DevSecOps/my-dso-blog/example.env) file which I will copy to use it as a template.
+    The repository already contains an `example.env` file which I will copy to use it as a template.
 
     ``` bash
     echo "Switching into the repository directory."
@@ -204,7 +204,7 @@ First, we need to set up the repository and the feature branch.
 
 ### Configure the docusaurus config file.
 
-[docusaurus.config.ts](~/projects/DevSecOps/my-dso-blog/docusaurus.config.ts)
+`docusaurus.config.ts`
 
 From now on, all changes will be committed to the `setup-blog` feature branch. For each checkpoint a separate commit has been created.
 
@@ -220,7 +220,7 @@ Most of the points in the checklist are straight forward. Therefore, I only ment
 
   *Please generate a small icon that shows a Phoenix for a DevOps web blog.*
 
-  Store your image file under [file:~/projects/DevSecOps/my-dso-blog/static/img](~/projects/DevSecOps/my-dso-blog/static/img).
+  Store your image file under `/static/img`.
 
 ## Generate the markdown file (emacs only)
 
