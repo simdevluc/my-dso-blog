@@ -38,3 +38,15 @@ In the fashion of [[https://en.wikipedia.org/wiki/Literate_programming][literate
 - pandoc (to convert org to markdown files)
 
   [[https://github.com/jgm/pandoc][github.com/jgm/pandoc]]
+
+
+** Fork and configure the template repository
+The template repository can be found here:
+[[https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template][github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template]]
+
+Technically, we are not forking the repository. Instead, we are using GitHub's template repository feature.
+Follow this guide to manually create your repository from the template.
+
+[[https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template][Creating a repository from a template (GitHub Doc)]]
+
+Or use the GitHub's REST API in the next step.
