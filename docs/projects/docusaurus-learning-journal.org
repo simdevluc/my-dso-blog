@@ -146,7 +146,7 @@ git status
 
 
 **** Create the environment file
-The repository already contains an [[file:~/projects/DevSecOps/my-dso-blog/example.env][example.env]] file which I will copy to use it as a template.
+The repository already contains an =example.env= file which I will copy to use it as a template.
 
 #+header: :var template="example.env"
 #+begin_src bash :noweb yes :results output
@@ -205,7 +205,7 @@ echo
 
 
 *** Configure the docusaurus config file.
-[[file:~/projects/DevSecOps/my-dso-blog/docusaurus.config.ts][docusaurus.config.ts]]
+=docusaurus.config.ts=
 
 From now on, all changes will be committed to the =setup-blog= feature branch.
 For each checkpoint a separate commit has been created.
@@ -221,7 +221,7 @@ Most of the points in the checklist are straight forward. Therefore, I only ment
 
   /Please generate a small icon that shows a Phoenix for a DevOps web blog./
 
-  Store your image file under [[file:~/projects/DevSecOps/my-dso-blog/static/img]].
+  Store your image file under =/static/img=.
 
 
 ** Generate the markdown file (emacs only)
