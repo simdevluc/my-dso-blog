@@ -98,6 +98,45 @@ Since I couldn't find an endpoint for this, please make the changes manually by 
 
 ** Configure the Docusaurus project
 The steps to configure your docusaurus project are listed in this checklist:
-https://developer-akademie-devsecopskurs.github.io/dso-faq-site/docs/projects/docusaurus-learning-journal/description/
 
-First we need to set up the repository the feature branch.
+[[https://developer-akademie-devsecopskurs.github.io/dso-faq-site/docs/projects/docusaurus-learning-journal/description/][developer-akademie-devsecopskurs.github.io/dso-faq-site/docs/projects/docusaurus-learning-journal/description/]]
+
+First, we need to set up the repository and the feature branch.
+
+*** Repository Set Up
+:PROPERTIES:
+:header-args:bash: :session *my-dso-session*
+:header-args+: :var proj_dir=(expand-file-name "~/projects/DevSecOps")
+:header-args+: :var owner="simdevluc"
+:header-args+: :var repository="my-dso-blog-demo"
+:header-args+: :var feature_branch="setup-blog-demo"
+:END:
+
+**** Check out the repository
+
+#+begin_src bash :noweb yes :results output
+<<switch-into-proj-dir>>
+
+echo "Cloning the respository ..."
+git clone git@github.com:${owner}/${repository}.git
+echo
+
+echo "Verify if repository was created."
+echo "----------"
+ls -la | grep "$repository"
+#+end_src
+
+
+**** Create the feature branch
+
+#+begin_src bash :noweb yes :results output
+<<switch-into-repo-dir>>
+
+echo "Create and checkout the feature branch '${feature_branch}'"
+git checkout -b setup-blog main
+echo
+
+echo "Run git status:"
+echo "----------"
+git status
+#+end_src
