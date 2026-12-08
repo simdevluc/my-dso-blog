@@ -199,3 +199,23 @@ cd "${proj_dir}/${repository}"
 echo $(pwd)
 echo
 #+end_src
+
+
+*** Configure the docusaurus config file.
+[[file:~/projects/DevSecOps/my-dso-blog/docusaurus.config.ts][docusaurus.config.ts]]
+
+From now on, all changes will be committed to the =setup-blog= feature branch.
+For each checkpoint a separate commit has been created.
+
+Most of the points in the checklist are straight forward. Therefore, I only mention the ones that seems worth mentioning.
+
+- Following the [[https://en.wikipedia.org/wiki/Don't_repeat_yourself][DRY principle]] we provide the 'git repository URL' that is stored in the =.env= file through a constant.
+  #+begin_src conf
+  const gitRepositoryURL = String(process.env.GIT_REPOSITORY_URL ?? "https://github.com/simdevluc/my-dso-blog")
+  #+end_src
+
+- To generate a custom icon, you can use this prompt:
+
+  /Please generate a small icon that shows a Phoenix for a DevOps web blog./
+
+  Store your image file under [[file:~/projects/DevSecOps/my-dso-blog/static/img]].
