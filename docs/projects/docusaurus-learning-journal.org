@@ -94,3 +94,10 @@ For docusaurus to deploy its static webpages via GitHub, we need to set up our r
 Since I couldn't find an endpoint for this, please make the changes manually by following this guide:
 
 [[https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow][Publishing with a custom GitHub Actions workflow (GitHub Doc)]]
+
+
+** Configure the Docusaurus project
+The steps to configure your docusaurus project are listed in this checklist:
+https://developer-akademie-devsecopskurs.github.io/dso-faq-site/docs/projects/docusaurus-learning-journal/description/
+
+First we need to set up the repository the feature branch.
