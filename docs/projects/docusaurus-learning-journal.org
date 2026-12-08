@@ -180,3 +180,22 @@ echo "Verifying the result:"
 echo "----------"
 cat example.env
 #+end_src
+
+
+**** Helper Functions
+
+#+NAME: switch-into-proj-dir
+#+begin_src bash :results output
+echo "Switching into the project directory."
+cd "${proj_dir}"
+echo $(pwd)
+echo
+#+end_src
+
+#+NAME: switch-into-repo-dir
+#+begin_src bash :results output
+echo "Switching into the repository directory."
+cd "${proj_dir}/${repository}"
+echo $(pwd)
+echo
+#+end_src
