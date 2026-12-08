@@ -30,9 +30,11 @@ If you are an emacs user you can download the [[file:docusaurus-learning-journal
 In the fashion of [[https://en.wikipedia.org/wiki/Literate_programming][literate programming]], the org file provides [[https://orgmode.org/worg/org-contrib/babel/index.html][Babel]] code blocks which can be executed within the documentation to follow the steps in the manual, similar to [[https://en.wikipedia.org/wiki/Project_Jupyter#Jupyter_Notebook][jupyter notebooks]].
 
 - Emacs v30.2
-  > https://github.com/d12frosted/homebrew-emacs-plus
+
+  [[https://github.com/d12frosted/homebrew-emacs-plus][github.com/d12frosted/homebrew-emacs-plus]]
 - Doom v2.24
-  > https://github.com/doomemacs/core
+
+  [[https://github.com/doomemacs/core][github.com/doomemacs/core]]
 - verb (HTTP client used for accessing GitHub's REST API)
 
   [[https://github.com/federicotdn/verb][github.com/federicotdn/verb]]
