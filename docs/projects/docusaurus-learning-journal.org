@@ -219,3 +219,14 @@ Most of the points in the checklist are straight forward. Therefore, I only ment
   /Please generate a small icon that shows a Phoenix for a DevOps web blog./
 
   Store your image file under [[file:~/projects/DevSecOps/my-dso-blog/static/img]].
+
+
+** Generate the markdown file (emacs only)
+❗We cannot use org's own =org-md-export-to-markdown= command because it does not fully support [[https://github.github.com/gfm/][GitHub's Flavored Markdown]].
+For instance, there is no auto-fencing via triple back tiks =```= for code blocks.
+
+Therefore, we export the org file using [[https://github.com/kawabata/ox-pandoc][ox-pandoc]], which explicitly supports gfm.
+
+#+begin_src elisp
+(org-pandoc-export-to-gfm)
+#+end_src
