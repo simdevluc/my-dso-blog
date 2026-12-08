@@ -140,3 +140,29 @@ echo "Run git status:"
 echo "----------"
 git status
 #+end_src
+
+
+**** Create the environment file
+The repository already contains an [[file:~/projects/DevSecOps/my-dso-blog/example.env][example.env]] file which I will copy to use it as a template.
+
+#+header: :var template="example.env"
+#+begin_src bash :noweb yes :results output
+<<switch-into-repo-dir>>
+
+echo "Copying the '${template=}' to '.env'"
+cp "$template" .env
+echo
+
+echo "Verifying the result:"
+echo "----------"
+ls -la | grep .env
+#+end_src
+
+echo "Adding the GIT_REPOSITORY_URL environment variable."
+echo "$env_var" >> .env
+echo
+
+echo "Verifying the result:"
+echo "----------"
+cat .env
+#+end_src
