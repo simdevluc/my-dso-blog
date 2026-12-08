@@ -158,11 +158,25 @@ echo "----------"
 ls -la | grep .env
 #+end_src
 
-echo "Adding the GIT_REPOSITORY_URL environment variable."
-echo "$env_var" >> .env
-echo
+
+**** Adjust environment variables according to your github repository
+ℹ️ Besides the =example.env= file, you do NOT need a =.env= file. The =.env= file gets auto-generated during the deployment process by copying the example.env file. See =.github/workflows/deploy.yaml=.
+
+Therefore, we only need to adjust the example.env file.
+
+#+begin_src bash :noweb yes :results output
+<<switch-into-repo-dir>>
+
+cat << EOF > example.env
+DEPLOYMENT_URL=https://simdevluc.github.io
+DEPLOYMENT_BRANCH=main
+BASE_URL=/my-dso-blog/
+GITHUB_ORG=simdevluc
+GITHUB_PROJECT=my-dso-blog
+GIT_REPOSITORY_URL=https://github.com/simdevluc/my-dso-blog
+EOF
 
 echo "Verifying the result:"
 echo "----------"
-cat .env
+cat example.env
 #+end_src
