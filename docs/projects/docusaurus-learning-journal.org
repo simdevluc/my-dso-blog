@@ -233,3 +233,23 @@ Therefore, we export the org file using [[https://github.com/kawabata/ox-pandoc]
 #+begin_src elisp
 (org-pandoc-export-to-gfm)
 #+end_src
+
+
+** Test the project
+
+*** Install the Dependencies
+
+#+begin_src bash :results output
+npm install
+#+end_src
+
+
+*** Start the Local Server
+
+#+begin_src bash :results output
+npm start
+#+end_src
+
+Navigate to file document on localhost to verify the content.
+
+[[http://localhost:3000/my-dso-blog/docs/projects/docusaurus-learning-journal][localhost:3000/my-dso-blog/docs/projects/docusaurus-learning-journal]]
