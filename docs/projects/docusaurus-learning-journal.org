@@ -84,3 +84,13 @@ POST /repos/{{(verb-var template-owner)}}/{{(verb-var template-repo)}}/generate
   "private": false
 }
 #+end_src
+
+
+**** Configure the repository for GitHub Pages using GitHub Actions
+For docusaurus to deploy its static webpages via GitHub, we need to set up our repository for GitHub Pages using GitHub Actions:
+
+[[https://github.com/simdevluc/my-dso-blog/settings/pages][github.com/simdevluc/my-dso-blog/settings/pages]]
+
+Since I couldn't find an endpoint for this, please make the changes manually by following this guide:
+
+[[https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow][Publishing with a custom GitHub Actions workflow (GitHub Doc)]]
