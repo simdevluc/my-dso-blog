@@ -50,3 +50,37 @@ Follow this guide to manually create your repository from the template.
 [[https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template][Creating a repository from a template (GitHub Doc)]]
 
 Or use the GitHub's REST API in the next step.
+
+*** GitHub API :verb:
+:PROPERTIES:
+:header-args:verb: :wrap src ob-verb-response
+:verb-prelude+: (verb-set-var "user" "simdevluc")
+:verb-prelude+: (verb-set-var "owner" "simdevluc")
+:verb-prelude+: (verb-set-var "repo-name" "my-dso-blog-demo")
+:verb-prelude+: (verb-set-var "repo-description" "My Dev(Sec)Ops Blog")
+:verb-prelude+: (verb-set-var "template-owner" "Developer-Akademie-DevSecOpsKurs")
+:verb-prelude+: (verb-set-var "template-repo" "dev-blog-template")
+:verb-prelude+: (verb-set-var "template-fork" "dev-blog-fork")
+:END:
+
+#+begin_src verb
+template https://api.github.com
+Authorization: Bearer {{(auth-source-pick-first-password :host "api.github.com" :user "dso-repo-creation")}}
+User-Agent: verb-agent/1.0
+Accept: application/vnd.github+json
+#+end_src
+
+**** Generate the repository from the template repository
+[[https://docs.github.com/en/rest/repos/repos?apiVersion=2026-03-10#create-a-repository-using-a-template][Create a repository using a template (GitHub REST API)]]
+
+#+begin_src verb
+POST /repos/{{(verb-var template-owner)}}/{{(verb-var template-repo)}}/generate
+
+{
+  "owner": "{{(verb-var owner)}}",
+  "name": "{{(verb-var repo-name)}}",
+  "description": "{{(verb-var repo-description)}}",
+  "include_all_branches": false,
+  "private": false
+}
+#+end_src
