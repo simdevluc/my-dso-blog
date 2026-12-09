@@ -117,6 +117,8 @@ First, we need to set up the repository and the feature branch.
 
 **** Check out the repository
 
+=git clone git@github.com:${owner}/${repository}.git=
+
 #+begin_src bash :noweb yes :results output
 <<switch-into-proj-dir>>
 
@@ -131,6 +133,8 @@ ls -la | grep "$repository"
 
 
 **** Create the feature branch
+
+=git checkout -b setup-blog main=
 
 #+begin_src bash :noweb yes :results output
 <<switch-into-repo-dir>>

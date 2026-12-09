@@ -96,6 +96,8 @@ First, we need to set up the repository and the feature branch.
 
 1.  Check out the repository
 
+    `git clone git@github.com:${owner}/${repository}.git`
+
     ``` bash
     echo "Switching into the project directory."
     cd "${proj_dir}"
@@ -112,6 +114,8 @@ First, we need to set up the repository and the feature branch.
     ```
 
 2.  Create the feature branch
+
+    `git checkout -b setup-blog main`
 
     ``` bash
     echo "Switching into the repository directory."
