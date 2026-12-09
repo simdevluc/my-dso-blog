@@ -224,6 +224,21 @@ Most of the points in the checklist are straight forward. Therefore, I only ment
   Store your image file under =/static/img=.
 
 
+** Deploy the project on GitHub
+❗Do not use the npm command =npm run deploy= as described in the original README.md file.
+
+This project is configured with [[https://docs.github.com/en/actions][GitHub Action]] using a [[https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows][Workflow]] for deployment defined in the =.github/workflows/deploy.yaml= file.
+Meaning, whenever we push to our default branch (main) our docusaurus project gets deployed automatically using the configurations from the =example.env= file.
+
+You can check the deployment pipeline under the /Actions/ tab in you github repository.
+
+[[https://github.com/simdevluc/my-dso-blog/actions][github.com/simdevluc/my-dso-blog/actions]]
+
+After a successful deployment, your docusaurus blog should be available under:
+
+[[https://simdevluc.github.io/my-dso-blog/][simdevluc.github.io/my-dso-blog/]]
+
+
 ** Generate the markdown file (emacs only)
 ❗We cannot use org's own =org-md-export-to-markdown= command because it does not fully support [[https://github.github.com/gfm/][GitHub's Flavored Markdown]].
 For instance, there is no auto-fencing via triple back tiks =```= for code blocks.
