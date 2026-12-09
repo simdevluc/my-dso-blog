@@ -1,14 +1,14 @@
 ---
 author: Simon Lucas
 date: \<2026-12-04 Fri\>
-title: Docusaurus Learning Journal
+title: Docusaurus Blog
 ---
 
-# Docusaurus Learning Journal
+# Docusaurus Blog
 
 The [DevSecOps Course](https://developer-akademie.teachable.com/l/products?sortKey=recommended&sortDirection=asc&enrolled=true&courseCategory=DevSecOps) of the [Developer Akademie](https://developerakademie.com/) uses [Docusaurus](https://docusaurus.io/) a tool for managing documentation in form of static webpages. It is used by the Developer Akademie to track the progress of the student's course projects. For the students, it serves as a logbook of their projects and to document their learning progress. Later on, this can be used as a starting point for a personal blog, which can be used in one's resume.
 
-This is a step-by-step guide on how to set up the "Docusaurus Learning Journal" based on the Developer Akademie's [template repository](https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template).
+This is a step-by-step guide on how to set up the "Docusaurus Blog" based on the Developer Akademie's [template repository](https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template).
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ This is a step-by-step guide on how to set up the "Docusaurus Learning Journal" 
 
 ### For Emacs Users
 
-If you are an emacs user you can download the [org file](docusaurus-learning-journal.org) of this manual.
+If you are an emacs user you can download the [org file](docusaurus-blog.org) of this manual.
 
 In the fashion of [literate programming](https://en.wikipedia.org/wiki/Literate_programming), the org file provides [Babel](https://orgmode.org/worg/org-contrib/babel/index.html) code blocks which can be executed within the documentation to follow the steps in the manual, similar to [jupyter notebooks](https://en.wikipedia.org/wiki/Project_Jupyter#Jupyter_Notebook).
 

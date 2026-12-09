@@ -156,7 +156,7 @@ Once you have created an org file, you should always edit the org file instead o
 
 At the moment, we have the following org files:
 - README.org -> README.md
-- docusaurus-learning-journal.org -> docusaurus-learning-journal.md
+- docusaurus-blog.org -> docusaurus-blog.md
 
 *** Conversion
 :PROPERTIES:

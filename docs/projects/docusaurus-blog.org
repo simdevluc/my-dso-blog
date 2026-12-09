@@ -2,19 +2,19 @@
 :PROPERTIES:
 :ID:       80d11522-2d98-45e4-ba48-1da7fb7b2bcf
 :END:
-#+TITLE: Docusaurus Learning Journal
+#+TITLE: Docusaurus Blog
 #+DATE: <2026-12-04 Fri>
 #+STARTUP: overview
 #+OPTIONS: tags:nil
 
-* Docusaurus Learning Journal
+* Docusaurus Blog
 
 The [[https://developer-akademie.teachable.com/l/products?sortKey=recommended&sortDirection=asc&enrolled=true&courseCategory=DevSecOps][DevSecOps Course]] of the [[https://developerakademie.com/][Developer Akademie]] uses [[https://docusaurus.io/][Docusaurus]] a tool for managing documentation in form of static webpages.
 It is used by the Developer Akademie to track the progress of the student's course projects.
 For the students, it serves as a logbook of their projects and to document their learning progress.
 Later on, this can be used as a starting point for a personal blog, which can be used in one's resume.
 
-This is a step-by-step guide on how to set up the "Docusaurus Learning Journal" based on the Developer Akademie's [[https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template][template repository]].
+This is a step-by-step guide on how to set up the "Docusaurus Blog" based on the Developer Akademie's [[https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template][template repository]].
 
 ** Prerequisites
 
@@ -25,7 +25,7 @@ This is a step-by-step guide on how to set up the "Docusaurus Learning Journal" 
     To use [[https://docs.github.com/en/rest][GitHub's REST API]]
 
 *** For Emacs Users
-If you are an emacs user you can download the [[file:docusaurus-learning-journal.org][org file]] of this manual.
+If you are an emacs user you can download the [[file:docusaurus-blog.org][org file]] of this manual.
 
 In the fashion of [[https://en.wikipedia.org/wiki/Literate_programming][literate programming]], the org file provides [[https://orgmode.org/worg/org-contrib/babel/index.html][Babel]] code blocks which can be executed within the documentation to follow the steps in the manual, similar to [[https://en.wikipedia.org/wiki/Project_Jupyter#Jupyter_Notebook][jupyter notebooks]].
 
