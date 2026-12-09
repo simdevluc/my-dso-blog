@@ -128,36 +128,11 @@ First, we need to set up the repository and the feature branch.
     git status
     ```
 
-3.  Create the environment file
+3.  Adjust environment variables according to your github repository
 
-    The repository already contains an `example.env` file which I will copy to use it as a template.
+    ℹ️ Besides the `example.env` file, you do NOT need a `.env` file. The `.env` file gets auto-generated during the deployment process by copying the example.env file. See `.github/workflows/deploy.yaml`.
 
-    ``` bash
-    echo "Switching into the repository directory."
-    cd "${proj_dir}/${repository}"
-    echo $(pwd)
-    echo
-
-    echo "Copying the '${template=}' to '.env'"
-    cp "$template" .env
-    echo
-
-    echo "Verifying the result:"
-    echo "----------"
-    ls -la | grep .env
-    ```
-
-4.  Adjust environment variables according to your github repository
-
-    Existing environment variables that need to be adjusted:
-
-    - `BASE_URL`
-    - `GITHUB_ORG`
-    - `GITHUB_PROJECT`
-
-    Adding one new environment variable:
-
-    `GIT_REPOSITORY_URL`
+    Therefore, we only need to adjust the example.env file.
 
     ``` bash
     echo "Switching into the repository directory."
@@ -165,28 +140,21 @@ First, we need to set up the repository and the feature branch.
     echo $(pwd)
     echo
 
-    echo "Adjusting the BASE_URL variable."
-    sed -i '' "s|^BASE_URL=.*|BASE_URL=${base_url}|" .env
-    echo
-
-    echo "Adjusting the GITHUB_ORG variable."
-    sed -i '' "s|^GITHUB_ORG=.*|GITHUB_ORG=${github_org}|" .env
-    echo
-
-    echo "Adjusting the GITHUB_PROJECT variable."
-    sed -i '' "s|^GITHUB_PROJECT=.*|GITHUB_PROJECT=${github_proj}|" .env
-    echo
-
-    echo "Adding the GIT_REPOSITORY_URL environment variable."
-    echo "$git_repo_url" >> .env
-    echo
+    cat << EOF > example.env
+    DEPLOYMENT_URL=https://simdevluc.github.io
+    DEPLOYMENT_BRANCH=main
+    BASE_URL=/my-dso-blog/
+    GITHUB_ORG=simdevluc
+    GITHUB_PROJECT=my-dso-blog
+    GIT_REPOSITORY_URL=https://github.com/simdevluc/my-dso-blog
+    EOF
 
     echo "Verifying the result:"
     echo "----------"
-    cat .env
+    cat example.env
     ```
 
-5.  Helper Functions
+4.  Helper Functions
 
     ``` bash
     echo "Switching into the project directory."
@@ -222,10 +190,28 @@ Most of the points in the checklist are straight forward. Therefore, I only ment
 
   Store your image file under `/static/img`.
 
+## Deploy the project on GitHub
+
+❗Do not use the npm command `npm run deploy` as described in the original README.md file.
+
+This project is configured with [GitHub Action](https://docs.github.com/en/actions) using a [Workflow](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) for deployment defined in the `.github/workflows/deploy.yaml` file. Meaning, whenever we push to our default branch (main) our docusaurus project gets deployed automatically using the configurations from the `example.env` file.
+
+You can check the deployment pipeline under the *Actions* tab in you github repository.
+
+[github.com/simdevluc/my-dso-blog/actions](https://github.com/simdevluc/my-dso-blog/actions)
+
+After a successful deployment, your docusaurus blog should be available under:
+
+[simdevluc.github.io*my-dso-blog*](https://simdevluc.github.io/my-dso-blog/)
+
 ## Generate the markdown file (emacs only)
 
+❗We cannot use org's own `org-md-export-to-markdown` command because it does not fully support [GitHub's Flavored Markdown](https://github.github.com/gfm/). For instance, there is no auto-fencing via triple back tiks ```` ``` ```` for code blocks.
+
+Therefore, we export the org file using [ox-pandoc](https://github.com/kawabata/ox-pandoc), which explicitly supports gfm.
+
 ```elisp
-(org-md-export-to-markdown)
+(org-pandoc-export-to-gfm)
 ```
 
 ## Test the project
