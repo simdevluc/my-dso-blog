@@ -60,7 +60,15 @@ New content can be added as follows:
 
 ## Deployment
 
-This docusaurus project is configured so that changes pushed to the `main` repository are automatically published to the [GitHub Page](https://docs.github.com/en/pages) [my-dso-blog](https://simdevluc.github.io/my-dso-blog/) via [GitHub Actions](https://docs.github.com/en/actions).
+This project is configured with [GitHub Action](https://docs.github.com/en/actions) using a [Workflow](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) for deployment defined in the `.github/workflows/deploy.yaml` file. Meaning, whenever we push to our default branch (main) our docusaurus project gets deployed automatically using the configurations from the `example.env` file.
+
+You can check the deployment pipeline under the *Actions* tab in you github repository.
+
+[github.com/simdevluc/my-dso-blog/actions](https://github.com/simdevluc/my-dso-blog/actions)
+
+After a successful deployment, your docusaurus blog should be available under:
+
+[simdevluc.github.io*my-dso-blog*](https://simdevluc.github.io/my-dso-blog/)
 
 ### Deploy to Github Pages
 
