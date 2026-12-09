@@ -145,23 +145,6 @@ git status
 #+end_src
 
 
-**** Create the environment file
-The repository already contains an =example.env= file which I will copy to use it as a template.
-
-#+header: :var template="example.env"
-#+begin_src bash :noweb yes :results output
-<<switch-into-repo-dir>>
-
-echo "Copying the '${template=}' to '.env'"
-cp "$template" .env
-echo
-
-echo "Verifying the result:"
-echo "----------"
-ls -la | grep .env
-#+end_src
-
-
 **** Adjust environment variables according to your github repository
 ℹ️ Besides the =example.env= file, you do NOT need a =.env= file. The =.env= file gets auto-generated during the deployment process by copying the example.env file. See =.github/workflows/deploy.yaml=.
 
