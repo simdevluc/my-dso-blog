@@ -1,0 +1,258 @@
+# -*- org-use-tag-inheritance: nil; -*-
+:PROPERTIES:
+:ID:       80d11522-2d98-45e4-ba48-1da7fb7b2bcf
+:END:
+#+TITLE: Docusaurus Blog
+#+DATE: <2026-12-04 Fri>
+#+STARTUP: overview
+#+OPTIONS: tags:nil
+#+EXPORT_FILE_NAME: ../docs/projects/docusaurus-blog.md
+
+* Docusaurus Blog
+
+The [[https://developer-akademie.teachable.com/l/products?sortKey=recommended&sortDirection=asc&enrolled=true&courseCategory=DevSecOps][DevSecOps Course]] of the [[https://developerakademie.com/][Developer Akademie]] uses [[https://docusaurus.io/][Docusaurus]] a tool for managing documentation in form of static webpages.
+It is used by the Developer Akademie to track the progress of the student's course projects.
+For the students, it serves as a logbook of their projects and to document their learning progress.
+Later on, this can be used as a starting point for a personal blog, which can be used in one's resume.
+
+This is a step-by-step guide on how to set up the "Docusaurus Blog" based on the Developer Akademie's [[https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template][template repository]].
+
+** Prerequisites
+
+- GitHub Account with an SSH key configured.
+  - [[https://github.com][github.com]]
+  - [[https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account][Adding a new SSH key to your GitHub account (GitHub Doc)]]
+  - [[https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens][Personal access token]]
+    To use [[https://docs.github.com/en/rest][GitHub's REST API]]
+
+*** For Emacs Users
+If you are an emacs user you can download the [[file:docusaurus-blog.org][org file]] of this manual.
+
+In the fashion of [[https://en.wikipedia.org/wiki/Literate_programming][literate programming]], the org file provides [[https://orgmode.org/worg/org-contrib/babel/index.html][Babel]] code blocks which can be executed within the documentation to follow the steps in the manual, similar to [[https://en.wikipedia.org/wiki/Project_Jupyter#Jupyter_Notebook][jupyter notebooks]].
+
+- Emacs v30.2
+
+  [[https://github.com/d12frosted/homebrew-emacs-plus][github.com/d12frosted/homebrew-emacs-plus]]
+- Doom v2.24
+
+  [[https://github.com/doomemacs/core][github.com/doomemacs/core]]
+- verb (HTTP client used for accessing GitHub's REST API)
+
+  [[https://github.com/federicotdn/verb][github.com/federicotdn/verb]]
+- pandoc (to convert org to markdown files)
+
+  [[https://github.com/jgm/pandoc][github.com/jgm/pandoc]]
+
+
+** Fork and configure the template repository
+The template repository can be found here:
+[[https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template][github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template]]
+
+Technically, we are not forking the repository. Instead, we are using GitHub's template repository feature.
+Follow this guide to manually create your repository from the template.
+
+[[https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template][Creating a repository from a template (GitHub Doc)]]
+
+Or use the GitHub's REST API in the next step.
+
+*** GitHub API :verb:
+:PROPERTIES:
+:header-args:verb: :wrap src ob-verb-response
+:verb-prelude+: (verb-set-var "user" "simdevluc")
+:verb-prelude+: (verb-set-var "owner" "simdevluc")
+:verb-prelude+: (verb-set-var "repo-name" "my-dso-blog-demo")
+:verb-prelude+: (verb-set-var "repo-description" "My Dev(Sec)Ops Blog")
+:verb-prelude+: (verb-set-var "template-owner" "Developer-Akademie-DevSecOpsKurs")
+:verb-prelude+: (verb-set-var "template-repo" "dev-blog-template")
+:verb-prelude+: (verb-set-var "template-fork" "dev-blog-fork")
+:END:
+
+#+begin_src verb
+template https://api.github.com
+Authorization: Bearer {{(auth-source-pick-first-password :host "api.github.com" :user "dso-repo-creation")}}
+User-Agent: verb-agent/1.0
+Accept: application/vnd.github+json
+#+end_src
+
+**** Generate the repository from the template repository
+[[https://docs.github.com/en/rest/repos/repos?apiVersion=2026-03-10#create-a-repository-using-a-template][Create a repository using a template (GitHub REST API)]]
+
+#+begin_src verb
+POST /repos/{{(verb-var template-owner)}}/{{(verb-var template-repo)}}/generate
+
+{
+  "owner": "{{(verb-var owner)}}",
+  "name": "{{(verb-var repo-name)}}",
+  "description": "{{(verb-var repo-description)}}",
+  "include_all_branches": false,
+  "private": false
+}
+#+end_src
+
+
+**** Configure the repository for GitHub Pages using GitHub Actions
+For docusaurus to deploy its static webpages via GitHub, we need to set up our repository for GitHub Pages using GitHub Actions:
+
+[[https://github.com/simdevluc/my-dso-blog/settings/pages][github.com/simdevluc/my-dso-blog/settings/pages]]
+
+Since I couldn't find an endpoint for this, please make the changes manually by following this guide:
+
+[[https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow][Publishing with a custom GitHub Actions workflow (GitHub Doc)]]
+
+
+** Configure the Docusaurus project
+The steps to configure your docusaurus project are listed in this checklist:
+
+[[https://developer-akademie-devsecopskurs.github.io/dso-faq-site/docs/projects/docusaurus-learning-journal/description/][developer-akademie-devsecopskurs.github.io/dso-faq-site/docs/projects/docusaurus-learning-journal/description/]]
+
+First, we need to set up the repository and the feature branch.
+
+*** Repository Set Up
+:PROPERTIES:
+:header-args:bash: :session *my-dso-session*
+:header-args+: :var proj_dir=(expand-file-name "~/projects/DevSecOps")
+:header-args+: :var owner="simdevluc"
+:header-args+: :var repository="my-dso-blog-demo"
+:header-args+: :var feature_branch="setup-blog-demo"
+:END:
+
+**** Check out the repository
+
+=git clone git@github.com:${owner}/${repository}.git=
+
+#+begin_src bash :noweb yes :results output
+<<switch-into-proj-dir>>
+
+echo "Cloning the respository ..."
+git clone git@github.com:${owner}/${repository}.git
+echo
+
+echo "Verify if repository was created."
+echo "----------"
+ls -la | grep "$repository"
+#+end_src
+
+
+**** Create the feature branch
+
+=git checkout -b setup-blog main=
+
+#+begin_src bash :noweb yes :results output
+<<switch-into-repo-dir>>
+
+echo "Create and checkout the feature branch '${feature_branch}'"
+git checkout -b setup-blog main
+echo
+
+echo "Run git status:"
+echo "----------"
+git status
+#+end_src
+
+
+**** Adjust environment variables according to your github repository
+ℹ️ Besides the =example.env= file, you do NOT need a =.env= file. The =.env= file gets auto-generated during the deployment process by copying the example.env file. See =.github/workflows/deploy.yaml=.
+
+Therefore, we only need to adjust the example.env file.
+
+#+begin_src bash :noweb yes :results output
+<<switch-into-repo-dir>>
+
+cat << EOF > example.env
+DEPLOYMENT_URL=https://simdevluc.github.io
+DEPLOYMENT_BRANCH=main
+BASE_URL=/my-dso-blog/
+GITHUB_ORG=simdevluc
+GITHUB_PROJECT=my-dso-blog
+GIT_REPOSITORY_URL=https://github.com/simdevluc/my-dso-blog
+EOF
+
+echo "Verifying the result:"
+echo "----------"
+cat example.env
+#+end_src
+
+
+**** Helper Functions
+
+#+NAME: switch-into-proj-dir
+#+begin_src bash :results output
+echo "Switching into the project directory."
+cd "${proj_dir}"
+echo $(pwd)
+echo
+#+end_src
+
+#+NAME: switch-into-repo-dir
+#+begin_src bash :results output
+echo "Switching into the repository directory."
+cd "${proj_dir}/${repository}"
+echo $(pwd)
+echo
+#+end_src
+
+
+*** Configure the docusaurus config file.
+=docusaurus.config.ts=
+
+From now on, all changes will be committed to the =setup-blog= feature branch.
+For each checkpoint a separate commit has been created.
+
+Most of the points in the checklist are straight forward. Therefore, I only mention the ones that seems worth mentioning.
+
+- Following the [[https://en.wikipedia.org/wiki/Don't_repeat_yourself][DRY principle]] we provide the 'git repository URL' that is stored in the =.env= file through a constant.
+  #+begin_src conf
+  const gitRepositoryURL = String(process.env.GIT_REPOSITORY_URL ?? "https://github.com/simdevluc/my-dso-blog")
+  #+end_src
+
+- To generate a custom icon, you can use this prompt:
+
+  /Please generate a small icon that shows a Phoenix for a DevOps web blog./
+
+  Store your image file under =/static/img=.
+
+
+** Deploy the project on GitHub
+❗Do not use the npm command =npm run deploy= as described in the original README.md file.
+
+This project is configured with [[https://docs.github.com/en/actions][GitHub Action]] using a [[https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows][Workflow]] for deployment defined in the =.github/workflows/deploy.yaml= file.
+Meaning, whenever we push to our default branch (main) our docusaurus project gets deployed automatically using the configurations from the =example.env= file.
+
+You can check the deployment pipeline under the /Actions/ tab in you github repository.
+
+[[https://github.com/simdevluc/my-dso-blog/actions][github.com/simdevluc/my-dso-blog/actions]]
+
+After a successful deployment, your docusaurus blog should be available under:
+
+[[https://simdevluc.github.io/my-dso-blog/][simdevluc.github.io/my-dso-blog/]]
+
+
+** Generate the markdown file (emacs only)
+❗We cannot use org's own =org-md-export-to-markdown= command because it does not fully support [[https://github.github.com/gfm/][GitHub's Flavored Markdown]].
+For instance, there is no auto-fencing via triple back tiks =```= for code blocks.
+
+Therefore, we export the org file using [[https://github.com/kawabata/ox-pandoc][ox-pandoc]], which explicitly supports gfm.
+
+#+begin_src elisp
+(org-pandoc-export-to-gfm)
+#+end_src
+
+
+** Test the project
+
+*** Install the Dependencies
+
+#+begin_src bash :results output
+npm install
+#+end_src
+
+
+*** Start the Local Server
+
+#+begin_src bash :results output
+npm start
+#+end_src
+
+Navigate to file document on localhost to verify the content.
+
+[[http://localhost:3000/my-dso-blog/docs/projects/docusaurus-learning-journal][localhost:3000/my-dso-blog/docs/projects/docusaurus-learning-journal]]

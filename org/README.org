@@ -1,0 +1,179 @@
+#+EXPORT_FILE_NAME: ../README.md
+#+PANDOC_OPTIONS: toc:t standalone:t
+
+* My Dev(Sec)Ops Blog
+:PROPERTIES:
+:CUSTOM_ID: my-dev(sec)ops-blog
+:END:
+This website is built using [[https://docusaurus.io/][Docusaurus]], a
+modern static website generator.
+
+** Repository Description
+:PROPERTIES:
+:CUSTOM_ID: repository-description
+:END:
+This repository hosts a developer blog built with Docusaurus. It
+includes tools and scripts for creating, managing, and deploying static
+web content. The software supports rapid local development, customizable
+theming, and seamless deployment to platforms like GitHub Pages or
+NGINX.
+
+** Quickstart
+:PROPERTIES:
+:CUSTOM_ID: quickstart
+:END:
+*** Prerequisites
+:PROPERTIES:
+:CUSTOM_ID: prerequisites
+:END:
+
+- [[https://nodejs.org/][Node.js]] (v24 or later recommended)
+- [[https://www.docker.com/products/docker-desktop][Docker]] (only
+  required if [[#deploying-using-nginx][deploying using NGINX]])
+
+
+1. Installation
+
+   #+begin_example
+   $ npm install
+   #+end_example
+
+2. Local Development
+
+   #+begin_example
+   $ npm start
+   #+end_example
+
+   This command starts a local development server and opens up a browser
+   window. Most changes are reflected live without having to restart the
+   server.
+
+3. Build
+
+   #+begin_example
+   $ npm run build
+   #+end_example
+
+   This command generates static content into the =build= directory and
+   can be served using any static contents hosting service.
+
+4. Deployment
+
+   In order to deploy onto Github Pages, ensure that your
+   =docusaurus.config.ts= conforms with the
+   [[https://docusaurus.io/docs/deployment#deploying-to-github-pages][documentation guidelines]].
+   After that is ensured run the following command to deploy:
+
+   #+begin_example
+   $ USE_SSH=true npm run deploy
+   #+end_example
+
+For detailed information about deploying this Docusaurus project, refer
+to the [[#deployment][Deployment]] section below.
+
+** Repository Structure
+:PROPERTIES:
+:CUSTOM_ID: repository-structure
+:END:
+The repository is organized as follows:
+
+- =blog/=: Contains markdown files for blog posts. Blog-related metadata
+  is automatically picked up by the Docusaurus configuration.
+- =docs/=: Contains markdown files for documentation. These files are
+  referenced in =sidebars.ts= to define the sidebar structure.
+- =src/=: Contains custom React components, CSS, and JavaScript for
+  additional functionality or theming.
+- =static/=: Stores static assets (e.g., images, icons) served directly
+  without processing.
+- =sidebars.ts=: Configures the structure of sidebars in the
+  documentation section.
+- =docusaurus.config.ts=: Main configuration file for customizing and
+  managing Docusaurus behavior.
+- =build/=: Generated after running the =npm run build= command.
+  Contains the static website files ready for deployment.
+
+New content can be added as follows:
+
+- Add new documentation files to the =docs/= folder.
+- Add new blog posts to the =blog/= folder. No additional configuration
+  is required.
+
+** Deployment
+:PROPERTIES:
+:CUSTOM_ID: deployment
+:END:
+
+This project is configured with [[https://docs.github.com/en/actions][GitHub Action]] using a [[https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows][Workflow]] for deployment defined in the =.github/workflows/deploy.yaml= file.
+Meaning, whenever we push to our default branch (main) our docusaurus project gets deployed automatically using the configurations from the =example.env= file.
+
+You can check the deployment pipeline under the /Actions/ tab in you github repository.
+
+[[https://github.com/simdevluc/my-dso-blog/actions][github.com/simdevluc/my-dso-blog/actions]]
+
+After a successful deployment, your docusaurus blog should be available under:
+
+[[https://simdevluc.github.io/my-dso-blog/][simdevluc.github.io/my-dso-blog/]]
+
+
+*** Deploy to Github Pages
+:PROPERTIES:
+:CUSTOM_ID: deploy-to-github-pages
+:END:
+To deploy using SSH:
+
+#+begin_example
+$ USE_SSH=true npm run deploy
+#+end_example
+
+*Note:* If you have checked out the repository via SSH, =USE_SSH= is
+automatically inferred to =true=. >
+https://docusaurus.io/docs/2.x/deployment#environment-settings
+
+To deploy without using SSH, run:
+
+#+begin_example
+$ GIT_USER=<Your GitHub username> npm run deploy
+#+end_example
+
+If you are using GitHub pages for hosting, this command is a convenient
+way to build the website and push to the =gh-pages= branch.
+
+*** Deploying using NGINX
+:PROPERTIES:
+:CUSTOM_ID: deploying-using-nginx
+:END:
+To deploy the site using NGINX and Docker, follow this
+[[./docs/guides/deploy-docusaurus-with-docker-and-nginx.md][guide]]
+
+** For Emacs Users
+:PROPERTIES:
+:CUSTOM_ID: for-emacs-users
+:END:
+
+If you are an emacs user, you can of course write your content in org-mode.
+
+For now, create your org file right next to the markdown file. Docusaurus ignores all non-markdown files.
+Later, when the repository grows we should move them to a dedicated =org= directory.
+
+Once you have created an org file, you should always edit the org file instead of the markdown file.
+
+At the moment, we have the following org files:
+- README.org -> README.md
+- docusaurus-blog.org -> docusaurus-blog.md
+
+*** Conversion
+:PROPERTIES:
+:CUSTOM_ID: conversion
+:END:
+
+- To convert your org file to markdown run:
+
+  =M-x org-export-dispatch m o=
+
+- In case you have a markdown template, you can convert the markdown org using [pandoc](https://pandoc.org/index.html):
+
+  =M-x org-export-dispatch O o=
+
+  or use the command line:
+
+  =pandoc -f markdown -t org -o <file.org>=
