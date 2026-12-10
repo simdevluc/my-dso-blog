@@ -1,3 +1,4 @@
+#+EXPORT_FILE_NAME: ../README.md
 * My Dev(Sec)Ops Blog
 :PROPERTIES:
 :CUSTOM_ID: my-dev(sec)ops-blog
