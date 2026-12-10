@@ -1,4 +1,6 @@
 #+EXPORT_FILE_NAME: ../README.md
+#+PANDOC_OPTIONS: toc:t standalone:t
+
 * My Dev(Sec)Ops Blog
 :PROPERTIES:
 :CUSTOM_ID: my-dev(sec)ops-blog
