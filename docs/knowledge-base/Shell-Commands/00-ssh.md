@@ -7,6 +7,8 @@ title: SSH Command
 - [SSH Command - How-To Guide](#ssh-command---how-to-guide)
   - [ssh-keygen command](#ssh-keygen-command)
     - [How to generate a key pair?](#how-to-generate-a-key-pair)
+      - [Documentation](#documentation)
+      - [Script](#script)
 
 # SSH Command - How-To Guide
 
@@ -34,7 +36,36 @@ shells](https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.
 ssh-keygen -t ed25519 -C <comment> -f <file> -N <passphrase>
 ```
 
-**Documentation**:
+#### Documentation
 
 - [ssh-keygen
   (man7.org)](https://man7.org/linux/man-pages/man1/ssh-keygen.1.html)
+
+#### Script
+
+Here is a complete bash script that uses
+[motus](https://github.com/oleiade/motus) to generate a memorable
+passphrase. The passphrase is directly copied to the pasteboard. So make
+sure to save it somewhere safe.
+
+``` bash
+passphrase=$(motus memorable --words 7 --separator "hyphen")
+comment="${user}@$(hostname)"
+file="${ssh_dir}/id_ed25519_${name}"
+
+if [[ -e $file ]]; then
+    echo "❗A key at this path '$file' already exists. Exiting the programm."
+    exit 0
+fi
+
+ssh-keygen -t ed25519 -C "$comment" -f "$file" -N "$passphrase"
+
+# copying the passphrase to the pasteboard to paste the passphrase somewhere safe.
+pbcopy < "$passphrase"
+```
+
+**Note**:
+
+- Don't forget to replace `user`, `ssh_dir` and `name` with your values
+  or variables.
+- `pbcopy` is only available under macOs.

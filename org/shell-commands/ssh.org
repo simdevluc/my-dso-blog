@@ -4,8 +4,9 @@
 #+TITLE: SSH Command
 #+DATE: <2026-12-12 Sat>
 #+STARTUP: overview
-#+PANDOC_OPTIONS: toc:t standalone:t
 #+EXPORT_FILE_NAME: ../../docs/knowledge-base/shell-commands/00-ssh.md
+#+OPTIONS: H:4
+#+PANDOC_OPTIONS: toc:t standalone:t toc-depth:4
 
 #+PROPERTY: header-args :eval never-export
 
@@ -29,5 +30,35 @@ You can provide a passphrase directly with the =-N= argument. This is useful whe
 ssh-keygen -t ed25519 -C <comment> -f <file> -N <passphrase>
 #+end_src
 
-*Documentation*:
+
+**** Documentation
 - [[https://man7.org/linux/man-pages/man1/ssh-keygen.1.html][ssh-keygen (man7.org)]]
+
+
+**** Script
+
+Here is a complete bash script that uses [[https://github.com/oleiade/motus][motus]] to generate a memorable passphrase.
+The passphrase is directly copied to the pasteboard. So make sure to save it somewhere safe.
+
+#+HEADER: :var user="simon-lucas"
+#+HEADER: :var name="dso-vserver"
+#+HEADER: :var ssh_dir=(expand-file-name "~/.ssh")
+#+begin_src bash :results output
+passphrase=$(motus memorable --words 7 --separator "hyphen")
+comment="${user}@$(hostname)"
+file="${ssh_dir}/id_ed25519_${name}"
+
+if [[ -e $file ]]; then
+    echo "❗A key at this path '$file' already exists. Exiting the programm."
+    exit 0
+fi
+
+ssh-keygen -t ed25519 -C "$comment" -f "$file" -N "$passphrase"
+
+# copying the passphrase to the pasteboard to paste the passphrase somewhere safe.
+pbcopy < "$passphrase"
+#+end_src
+
+*Note*:
+- Don't forget to replace =user=, =ssh_dir= and =name= with your values or variables.
+- =pbcopy= is only available under macOs.
