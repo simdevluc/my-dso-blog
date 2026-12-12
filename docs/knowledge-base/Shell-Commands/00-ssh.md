@@ -5,12 +5,36 @@ title: SSH Command
 ---
 
 - [SSH Command - How-To Guide](#ssh-command---how-to-guide)
+  - [ssh command](#ssh-command-1)
+    - [How to ssh into a remote machine using a
+      password?](#how-to-ssh-into-a-remote-machine-using-a-password)
+      - [Documentation](#documentation)
   - [ssh-keygen command](#ssh-keygen-command)
     - [How to generate a key pair?](#how-to-generate-a-key-pair)
-      - [Documentation](#documentation)
+      - [Documentation](#documentation-1)
       - [Script](#script)
 
 # SSH Command - How-To Guide
+
+## ssh command
+
+### How to ssh into a remote machine using a password?
+
+Run this ssh command in your terminal and enter your password when
+prompted for.
+
+``` bash
+ssh <user>@<host>
+```
+
+**Whereby**:
+
+- **user**: The username you use to log into the remote machine.
+- **host**: The IP address of the remote machine.
+
+#### Documentation
+
+- [ssh (man7.org)](https://man7.org/linux/man-pages/man1/ssh.1.html)
 
 ## ssh-keygen command
 
