@@ -30,6 +30,31 @@ ssh <user>@<host>
 - [[https://man7.org/linux/man-pages/man1/ssh.1.html][ssh (man7.org)]]
 
 
+** ssh-copy-id
+
+*** How to copy one's public key to a remote machine?
+Use the =ssh-copy-id= command for this.
+
+#+begin_src bash :results output
+ssh-copy-id -i ~/.ssh/<public-key>.pub <user>@<host>/home/<user>/.ssh/
+#+end_src
+
+This will add your public key to the =~/.ssh/authorized_keys= file of the server.
+
+You can verify the key by opening the =authorized_keys= file on the remote server.
+
+#+begin_src bash :results output
+ssh <user>@<host>
+
+cat ~/.ssh/authorized_keys
+#+end_src
+
+You can recognize your key by the /comment/ that you provided when you created the ssh key via the =ssh-keygen= command.
+
+**** Documentation
+- [[https://man7.org/linux/man-pages/man1/ssh-copy-id.1.html][ssh-copy (man7.org)]]
+
+
 ** ssh-keygen command
 
 *** How to generate a key pair?

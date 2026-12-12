@@ -9,9 +9,13 @@ title: SSH Command
     - [How to ssh into a remote machine using a
       password?](#how-to-ssh-into-a-remote-machine-using-a-password)
       - [Documentation](#documentation)
+  - [ssh-copy-id](#ssh-copy-id)
+    - [How to copy one's public key to a remote
+      machine?](#how-to-copy-ones-public-key-to-a-remote-machine)
+      - [Documentation](#documentation-1)
   - [ssh-keygen command](#ssh-keygen-command)
     - [How to generate a key pair?](#how-to-generate-a-key-pair)
-      - [Documentation](#documentation-1)
+      - [Documentation](#documentation-2)
       - [Script](#script)
 
 # SSH Command - How-To Guide
@@ -35,6 +39,36 @@ ssh <user>@<host>
 #### Documentation
 
 - [ssh (man7.org)](https://man7.org/linux/man-pages/man1/ssh.1.html)
+
+## ssh-copy-id
+
+### How to copy one's public key to a remote machine?
+
+Use the `ssh-copy-id` command for this.
+
+``` bash
+ssh-copy-id -i ~/.ssh/<public-key>.pub <user>@<host>/home/<user>/.ssh/
+```
+
+This will add your public key to the `~/.ssh/authorized_keys` file of
+the server.
+
+You can verify the key by opening the `authorized_keys` file on the
+remote server.
+
+``` bash
+ssh <user>@<host>
+
+cat ~/.ssh/authorized_keys
+```
+
+You can recognize your key by the *comment* that you provided when you
+created the ssh key via the `ssh-keygen` command.
+
+#### Documentation
+
+- [ssh-copy
+  (man7.org)](https://man7.org/linux/man-pages/man1/ssh-copy-id.1.html)
 
 ## ssh-keygen command
 
