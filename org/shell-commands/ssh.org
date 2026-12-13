@@ -1,7 +1,7 @@
 :PROPERTIES:
 :ID:       952785ef-d632-4dfd-90c5-3a615719309c
 :END:
-#+TITLE: SSH Command
+#+TITLE: SSH
 #+DATE: <2026-12-12 Sat>
 #+STARTUP: overview
 #+EXPORT_FILE_NAME: ../../docs/knowledge-base/shell-commands/00-ssh.md

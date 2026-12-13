@@ -1,11 +1,11 @@
 ---
 author: Simon Lucas
 date: \<2026-12-12 Sat\>
-title: SSH Command
+title: SSH
 ---
 
 - [SSH Command - How-To Guide](#ssh-command---how-to-guide)
-  - [ssh command](#ssh-command-1)
+  - [ssh command](#ssh-command)
     - [How to ssh into a remote machine using a
       key?](#how-to-ssh-into-a-remote-machine-using-a-key)
       - [Documentation](#documentation)
