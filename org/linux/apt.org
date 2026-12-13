@@ -1,0 +1,14 @@
+:PROPERTIES:
+:ID:       5be8fb67-c63d-4d0c-a378-0efc1c76a5d9
+:END:
+#+TITLE:  apt
+#+DATE: <2026-12-13 Sun>
+#+STARTUP: overview
+
+#+EXPORT_FILE_NAME: ../../docs/knowledge-base/linux/00-apt.md
+#+OPTIONS: H:4
+#+PANDOC_OPTIONS: toc:t standalone:t toc-depth:4
+
+#+PROPERTY: header-args :eval never-export
+
+* apt - How-To Guide
