@@ -8,21 +8,22 @@ title: SSH Command
   - [ssh command](#ssh-command-1)
     - [How to ssh into a remote machine using a
       key?](#how-to-ssh-into-a-remote-machine-using-a-key)
+      - [Documentation](#documentation)
     - [How to ssh into a remote machine using a
       password?](#how-to-ssh-into-a-remote-machine-using-a-password)
-      - [Documentation](#documentation)
+      - [Documentation](#documentation-1)
   - [ssh-copy-id](#ssh-copy-id)
     - [How to copy one's public key to a remote
       machine?](#how-to-copy-ones-public-key-to-a-remote-machine)
-      - [Documentation](#documentation-1)
+      - [Documentation](#documentation-2)
   - [ssh-keygen command](#ssh-keygen-command)
     - [How to generate a key pair?](#how-to-generate-a-key-pair)
-      - [Documentation](#documentation-2)
+      - [Documentation](#documentation-3)
       - [Script](#script)
   - [ssh config](#ssh-config)
     - [How to ssh into a remote machine using a host
       configuration?](#how-to-ssh-into-a-remote-machine-using-a-host-configuration)
-      - [Documentation](#documentation-3)
+      - [Documentation](#documentation-4)
 
 # SSH Command - How-To Guide
 
