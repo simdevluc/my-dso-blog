@@ -24,6 +24,8 @@ title: SSH Command
     - [How to ssh into a remote machine using a host
       configuration?](#how-to-ssh-into-a-remote-machine-using-a-host-configuration)
       - [Documentation](#documentation-4)
+    - [How to disable password login on your remote
+      machine?](#how-to-disable-password-login-on-your-remote-machine)
 
 # SSH Command - How-To Guide
 
@@ -204,3 +206,39 @@ ssh <host>
 
 - [ssh config
   (man7.org)](https://man7.org/linux/man-pages/man5/ssh_config.5.html)
+
+### How to disable password login on your remote machine?
+
+❗Before disabling password login on your remote machine, make sure your
+login via an SSH key works. See:
+
+[How to ssh into a remote machine using a
+key?](#how-to-ssh-into-a-remote-machine-using-a-key)
+
+To disable password authentication on a remote machine, you have to
+disable the `PasswordAuthentication` flag in the `ssh_config` file.
+
+SSH into your remote machine and run this command to open the
+`ssh_config` file.
+
+``` bash
+sudo vi /etc/ssh/ssh_config
+```
+
+Look for the `PasswordAuthentication` flag and set it to `no`. Comment
+the line out if needed.
+
+``` conf
+PasswordAuthentication no
+```
+
+Restart the SSH service for the change to take effect.
+
+``` bash
+sudo systemctl restart ssh.service
+```
+
+To verify that password authentication is no longer supported see:
+
+[How to verify that password authentication is
+disabled?](#how-to-verify-that-password-authentication-is-disabled)
