@@ -12,3 +12,8 @@
 #+PROPERTY: header-args :eval never-export
 
 * apt - How-To Guide
+APT is the [[https://en.wikipedia.org/wiki/Package_manager][package manager]] of [[https://www.debian.org/][Debian]] and some other Linux distributions like [[https://ubuntu.com/][Ubuntu]].
+To read more APT read:
+- [[https://wiki.debian.org/AptCLI][AptCLI (wiki.debian.org)]]
+- [[https://en.wikipedia.org/wiki/APT_(software)][APT (wikipedia.org)]]
+- [[https://ubuntu.com/server/docs/how-to/software/package-management/][Package management (ubuntu.com)]]
