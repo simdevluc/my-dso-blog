@@ -16,3 +16,16 @@
 - [[https://nginx.org/][nginx.org]]
 - [[https://github.com/nginx/nginx][nginx (github)]]
 
+** How install NGINX on a Ubuntu server?
+To install the nginx web server on a remote Ubuntu machine [[../Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-key][log into the server]] and install the package via the [[../linux/apt][apt command]].
+
+#+begin_src bash :results output
+sudo apt install nginx -y
+#+end_src
+
+*Whereby*
+- =-y=: option suppresses the confirmation dialog which is useful for non-interactive shells.
+
+*** Documentation
+- [[https://nginx.org/en/docs/install.html][installing nginx (nginx.org)]]
+
