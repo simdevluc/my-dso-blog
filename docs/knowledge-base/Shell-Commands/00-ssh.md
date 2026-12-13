@@ -19,6 +19,10 @@ title: SSH Command
     - [How to generate a key pair?](#how-to-generate-a-key-pair)
       - [Documentation](#documentation-2)
       - [Script](#script)
+  - [ssh config](#ssh-config)
+    - [How to ssh into a remote machine using a host
+      configuration?](#how-to-ssh-into-a-remote-machine-using-a-host-configuration)
+      - [Documentation](#documentation-3)
 
 # SSH Command - How-To Guide
 
@@ -155,3 +159,47 @@ pbcopy < "$passphrase"
 - Don't forget to replace `user`, `ssh_dir` and `name` with your values
   or variables.
 - `pbcopy` is only available under macOs.
+
+## ssh config
+
+### How to ssh into a remote machine using a host configuration?
+
+Using a *host* configuration has the advantage that it resolves the
+*user@host* for you. Also, it supports automatic storing and retrieving
+of the passphrase to the macOS *Keychain.app* when using the
+`UseKeychain` option. Meaning, you no longer have to enter your
+passphrase when logging in.
+
+Here is an example host configuration which you can add to your
+`~/.ssh/config` file.
+
+``` conf
+Host *
+     UseKeychain yes
+     AddKeysToAgent yes
+     IdentitiesOnly yes
+
+Host <host>
+     User <user>
+     HostName <hostname>
+     IdentityFile ~/.ssh/<private-key>
+```
+
+**Whereby**:
+
+- **Host**: An arbitrary name to identify the host configuration.
+- **User**: The login username.
+- **HostName**: The real address of the remote machine, e.g. an IP
+  address.
+- **IdentityFile**: The path to the private key.
+
+You can now ssh into the remote machine by simply entering:
+
+``` bash
+ssh <host>
+```
+
+#### Documentation
+
+- [ssh config
+  (man7.org)](https://man7.org/linux/man-pages/man5/ssh_config.5.html)
