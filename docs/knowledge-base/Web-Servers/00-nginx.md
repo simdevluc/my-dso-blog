@@ -8,6 +8,8 @@ title: NGINX
   - [How install NGINX on a Ubuntu
     server?](#how-install-nginx-on-a-ubuntu-server)
     - [Documentation](#documentation)
+  - [How to check the status?](#how-to-check-the-status)
+    - [Documentation](#documentation-1)
 
 # NGINX - How-To Guide
 
@@ -34,3 +36,34 @@ sudo apt install nginx -y
 
 - [installing nginx (nginx.org)](https://nginx.org/en/docs/install.html)
 
+## How to check the status?
+
+To check the status of the nginx service use the `systemctl` command.
+
+``` bash
+systemctl status nginx.service
+```
+
+Here is an example output that shows that the service is running.
+
+``` bash
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-10 17:25:08 CET; 7min ago
+       Docs: man:nginx(8)
+    Process: 37681 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 37683 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+   Main PID: 37713 (nginx)
+      Tasks: 3 (limit: 4491)
+     Memory: 2.4M (peak: 5.3M)
+        CPU: 27ms
+     CGroup: /system.slice/nginx.service
+             ├─37713 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─37715 "nginx: worker process"
+             └─37716 "nginx: worker process"
+```
+
+### Documentation
+
+- [systemctl Unit Command
+  (mankier.com)](https://www.mankier.com/1/systemctl#Commands-Unit_Commands_(Introspection_and_Modification))
