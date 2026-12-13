@@ -34,3 +34,31 @@ sudo apt install <package>
 
 *** Ubuntu Guide
 - [[https://ubuntu.com/server/docs/how-to/software/package-management/#install-a-package][Install a package (ubuntu)]]
+
+
+** How to upgrade packages?
+To upgrade packages we need to update the package index, first, by running:
+
+#+begin_src bash :results output
+sudo apt update
+#+end_src
+
+To list the upgradable packages run:
+
+#+begin_src bash :results output
+sudo apt list --upgradable
+#+end_src
+
+To upgrade the packages run:
+
+#+begin_src bash :results output
+sudo apt upgrade
+#+end_src
+
+*** Documentation
+- [[https://www.mankier.com/8/apt-get#Description-update][apt update (mankier.com)]]
+- [[https://www.mankier.com/8/apt][apt list (mankier.com)]]
+- [[https://www.mankier.com/8/apt-get#Description-upgrade][apt upgrade (mankier.com)]]
+
+*** Ubuntu Guide
+- [[https://ubuntu.com/server/docs/how-to/software/package-management/#update-the-package-index][Update the package index (ubuntu)]]

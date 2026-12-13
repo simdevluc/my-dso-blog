@@ -8,6 +8,9 @@ title: apt
   - [How to install packages?](#how-to-install-packages)
     - [Documentation](#documentation)
     - [Ubuntu Guide](#ubuntu-guide)
+  - [How to upgrade packages?](#how-to-upgrade-packages)
+    - [Documentation](#documentation-1)
+    - [Ubuntu Guide](#ubuntu-guide-1)
 
 # apt - How-To Guide
 
@@ -45,3 +48,36 @@ sudo apt install <package>
 - [Install a package
   (ubuntu)](https://ubuntu.com/server/docs/how-to/software/package-management/#install-a-package)
 
+## How to upgrade packages?
+
+To upgrade packages we need to update the package index, first, by
+running:
+
+``` bash
+sudo apt update
+```
+
+To list the upgradable packages run:
+
+``` bash
+sudo apt list --upgradable
+```
+
+To upgrade the packages run:
+
+``` bash
+sudo apt upgrade
+```
+
+### Documentation
+
+- [apt update
+  (mankier.com)](https://www.mankier.com/8/apt-get#Description-update)
+- [apt list (mankier.com)](https://www.mankier.com/8/apt)
+- [apt upgrade
+  (mankier.com)](https://www.mankier.com/8/apt-get#Description-upgrade)
+
+### Ubuntu Guide
+
+- [Update the package index
+  (ubuntu)](https://ubuntu.com/server/docs/how-to/software/package-management/#update-the-package-index)
