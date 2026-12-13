@@ -17,3 +17,20 @@ To read more APT read:
 - [[https://wiki.debian.org/AptCLI][AptCLI (wiki.debian.org)]]
 - [[https://en.wikipedia.org/wiki/APT_(software)][APT (wikipedia.org)]]
 - [[https://ubuntu.com/server/docs/how-to/software/package-management/][Package management (ubuntu.com)]]
+
+** How to install packages?
+Before installing new packages it is a good practice to update the package index, first. See:
+
+[[#how-to-upgrade-packages][How to upgrade packages?]]
+
+After upgrading the package index use this command to install new packages:
+
+#+begin_src bash :results output
+sudo apt install <package>
+#+end_src
+
+*** Documentation
+- [[https://www.mankier.com/8/apt-get#Description-install][apt install (mankier.com)]]
+
+*** Ubuntu Guide
+- [[https://ubuntu.com/server/docs/how-to/software/package-management/#install-a-package][Install a package (ubuntu)]]
