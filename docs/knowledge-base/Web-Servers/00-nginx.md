@@ -10,6 +10,8 @@ title: NGINX
     - [Documentation](#documentation)
   - [How to check the status?](#how-to-check-the-status)
     - [Documentation](#documentation-1)
+  - [How to enable/disable pages?](#how-to-enabledisable-pages)
+    - [Documentation](#documentation-2)
 
 # NGINX - How-To Guide
 
@@ -67,3 +69,80 @@ Here is an example output that shows that the service is running.
 
 - [systemctl Unit Command
   (mankier.com)](https://www.mankier.com/1/systemctl#Commands-Unit_Commands_(Introspection_and_Modification))
+
+## How to enable/disable pages?
+
+NGINX uses the *sites-enabled* and *sites-available* pattern to toggle
+specific pages on and off. This is a common pattern under Ubuntu servers
+and originated in Debian servers.
+
+The idea is, that the actual server configuration of the pages are
+stored under the *sites-available* directory. You then enable pages by
+adding symbolic links inside the *sites-enabled* directory for each page
+you want to enable. Removing a link automatically disables the page. No
+need to rename or delete a page to toggle it off. To learn more about
+the *sites-enabled* and *sites-available* pattern read this useful blog
+article:
+
+- [The Nginx sites-available/sites-enabled Split Is a Debian Convention
+  (by
+  stultus)](https://stultus.in/notes/nginx-sites-available-vs-enabled/)
+
+For instance, if you have an HTML page stored under
+`/var/www/alternatives` called *alternate-index.html* you would create
+the server configuration for the *alternatives* pages under the
+*sites-available* directory and create a symbolic link inside the
+*sites-enabled* directory to enable it.
+
+Here is an example server configuration for *alternatives*. You store
+this under `/etc/nginx/sites-available/alternatives`
+
+``` conf
+server {
+       listen 8081;
+       listen [::]:8081;
+
+       root /var/www/alternatives;
+       index alternate-index.html;
+
+       location / {
+                try_files $uri $uri/ =404;
+       }
+}
+```
+
+**Note**:
+
+- Two *listen* directives. one for IPv4 and the other one for IPv6.
+
+- When open the `nginx.conf` file, you can see that the contents of the
+  *sites-enabled* is included inside the `html` context.
+
+  `include /etc/nginx/sites-enabled/*;`
+
+**To create the symbolic link run:**
+
+``` bash
+sudo ln -s /etc/nginx/sites-available/alternatives /etc/nginx/sites-enabled/alternatives
+```
+
+Whenever, you make changes to the sites you have to reload the nginx
+service. Run:
+
+``` bash
+sudo systemctl reload nginx.service
+```
+
+Your alternative start page should now be accessible under
+*\<server-ip\>:8081*.
+
+### Documentation
+
+- [http server directive
+  (nginx.org)](https://nginx.org/en/docs/http/ngx_http_core_module.html#server)
+- [listen directive
+  (nginx.org)](https://nginx.org/en/docs/http/ngx_http_core_module.html#listen)
+- [location directive
+  (nginx.org)](https://nginx.org/en/docs/http/ngx_http_core_module.html#location)
+- [try files directive
+  (nginx.org)](https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files)
