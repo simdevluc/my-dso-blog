@@ -48,6 +48,19 @@ ssh <user>@<host>
 - [[https://man7.org/linux/man-pages/man1/ssh.1.html][ssh (man7.org)]]
 
 
+*** How to verify that password authentication is disabled?
+Use the =-o= option argument to disable public key authentication when using the SSH command to connect to a remote machine.
+
+#+begin_src bash :results output
+ssh -o PubkeyAuthentication=no <user@host>
+#+end_src
+
+If password authentication is disabled you'll see a "/Permission denied (publickey)/" message.
+
+**** Documentation
+- [[https://man7.org/linux/man-pages/man1/ssh.1.html][ssh (man7.org)]]
+
+
 ** ssh-copy-id
 
 *** How to copy one's public key to a remote machine?

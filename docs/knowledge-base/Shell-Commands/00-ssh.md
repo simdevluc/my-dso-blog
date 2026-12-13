@@ -12,20 +12,24 @@ title: SSH Command
     - [How to ssh into a remote machine using a
       password?](#how-to-ssh-into-a-remote-machine-using-a-password)
       - [Documentation](#documentation-1)
+    - [How to verify that password authentication is
+      disabled?](#how-to-verify-that-password-authentication-is-disabled)
+      - [Documentation](#documentation-2)
   - [ssh-copy-id](#ssh-copy-id)
     - [How to copy one's public key to a remote
       machine?](#how-to-copy-ones-public-key-to-a-remote-machine)
-      - [Documentation](#documentation-2)
+      - [Documentation](#documentation-3)
   - [ssh-keygen command](#ssh-keygen-command)
     - [How to generate a key pair?](#how-to-generate-a-key-pair)
-      - [Documentation](#documentation-3)
+      - [Documentation](#documentation-4)
       - [Script](#script)
   - [ssh config](#ssh-config)
     - [How to ssh into a remote machine using a host
       configuration?](#how-to-ssh-into-a-remote-machine-using-a-host-configuration)
-      - [Documentation](#documentation-4)
+      - [Documentation](#documentation-5)
     - [How to disable password login on your remote
       machine?](#how-to-disable-password-login-on-your-remote-machine)
+      - [Documentation](#documentation-6)
 
 # SSH Command - How-To Guide
 
@@ -70,6 +74,22 @@ ssh <user>@<host>
 
 - **user**: The username you use to log into the remote machine.
 - **host**: The IP address of the remote machine.
+
+#### Documentation
+
+- [ssh (man7.org)](https://man7.org/linux/man-pages/man1/ssh.1.html)
+
+### How to verify that password authentication is disabled?
+
+Use the `-o` option argument to disable public key authentication when
+using the SSH command to connect to a remote machine.
+
+``` bash
+ssh -o PubkeyAuthentication=no <user@host>
+```
+
+If password authentication is disabled you'll see a "*Permission denied
+(publickey)*" message.
 
 #### Documentation
 
@@ -242,3 +262,10 @@ To verify that password authentication is no longer supported see:
 
 [How to verify that password authentication is
 disabled?](#how-to-verify-that-password-authentication-is-disabled)
+
+#### Documentation
+
+- [ssh config
+  (man7.org)](https://man7.org/linux/man-pages/man5/ssh_config.5.html)
+- [systemctl
+  (man7.org)](https://man7.org/linux/man-pages/man1/systemctl.1.html)
