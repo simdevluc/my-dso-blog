@@ -1,0 +1,18 @@
+:PROPERTIES:
+:ID:       76fbb3b4-faac-46e5-a0c6-ce188742a1d0
+:END:
+#+TITLE: NGINX
+#+DATE: <2026-12-13 Sun>
+#+STARTUP: overview
+
+#+EXPORT_FILE_NAME: ../../docs/knowledge-base/web-servers/00-nginx.md
+#+OPTIONS: H:4
+#+PANDOC_OPTIONS: toc:t standalone:t toc-depth:4
+
+#+PROPERTY: header-args :eval never-export
+
+* NGINX - How-To Guide
+- [[https://en.wikipedia.org/wiki/Nginx][nginx (wikipedia.org)]]
+- [[https://nginx.org/][nginx.org]]
+- [[https://github.com/nginx/nginx][nginx (github)]]
+
