@@ -12,24 +12,26 @@ title: SSH
     - [How to ssh into a remote machine using a
       password?](#how-to-ssh-into-a-remote-machine-using-a-password)
       - [Documentation](#documentation-1)
+    - [How to verify an SSH key?](#how-to-verify-an-ssh-key)
+      - [Documentation](#documentation-2)
     - [How to verify that password authentication is
       disabled?](#how-to-verify-that-password-authentication-is-disabled)
-      - [Documentation](#documentation-2)
+      - [Documentation](#documentation-3)
   - [ssh-copy-id](#ssh-copy-id)
     - [How to copy one's public key to a remote
       machine?](#how-to-copy-ones-public-key-to-a-remote-machine)
-      - [Documentation](#documentation-3)
+      - [Documentation](#documentation-4)
   - [ssh-keygen command](#ssh-keygen-command)
     - [How to generate a key pair?](#how-to-generate-a-key-pair)
-      - [Documentation](#documentation-4)
+      - [Documentation](#documentation-5)
       - [Script](#script)
   - [ssh config](#ssh-config)
     - [How to ssh into a remote machine using a host
       configuration?](#how-to-ssh-into-a-remote-machine-using-a-host-configuration)
-      - [Documentation](#documentation-5)
+      - [Documentation](#documentation-6)
     - [How to disable password login on your remote
       machine?](#how-to-disable-password-login-on-your-remote-machine)
-      - [Documentation](#documentation-6)
+      - [Documentation](#documentation-7)
 
 # SSH Command - How-To Guide
 
@@ -78,6 +80,21 @@ ssh <user>@<host>
 #### Documentation
 
 - [ssh (man7.org)](https://man7.org/linux/man-pages/man1/ssh.1.html)
+
+### How to verify an SSH key?
+
+To verify your SSH key against a service that does not provide an
+interactive shell (e.g. github, gitlab, etc.), you can use the
+`-T Disable pseudo-terminal allocation` option.
+
+Here is guide by github.com that you can follow.
+
+- [Testing your SSH
+  connection](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection)
+
+#### Documentation
+
+- [ssh -T (mankier.com)](https://www.mankier.com/1/ssh#-T)
 
 ### How to verify that password authentication is disabled?
 

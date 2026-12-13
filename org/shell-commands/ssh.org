@@ -48,6 +48,16 @@ ssh <user>@<host>
 - [[https://man7.org/linux/man-pages/man1/ssh.1.html][ssh (man7.org)]]
 
 
+*** How to verify an SSH key?
+To verify your SSH key against a service that does not provide an interactive shell (e.g. github, gitlab, etc.), you can use the =-T Disable pseudo-terminal allocation= option.
+
+Here is guide by github.com that you can follow.
+- [[https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection][Testing your SSH connection]]
+
+**** Documentation
+- [[https://www.mankier.com/1/ssh#-T][ssh -T (mankier.com)]]
+
+
 *** How to verify that password authentication is disabled?
 Use the =-o= option argument to disable public key authentication when using the SSH command to connect to a remote machine.
 
