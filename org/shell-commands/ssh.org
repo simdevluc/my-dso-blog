@@ -14,6 +14,24 @@
 
 ** ssh command
 
+*** How to ssh into a remote machine using a key?
+Run this ssh command in your terminal and enter the passphrase of your private key when prompted.
+
+#+begin_src bash :results output
+ssh -i ~/.ssh/<public-key>.pub <user>@<host>
+#+end_src
+
+*Whereby*:
+- *user*: The username you use to log into the remote machine.
+- *host*: The IP address of the remote machine.
+
+*Note*:
+From the user's point of you haven't really gained anything. Instead of the login password, you now have to enter the passphrase of your key. You can automate the passphrase retrieval by using a host configuration. Here is a small guide:
+- [[#how-to-ssh-into-a-remote-machine-using-a-host-configuration][How to ssh into a remote machine using a host configuration?]]
+
+**** Documentation
+- [[https://man7.org/linux/man-pages/man1/ssh.1.html][ssh (man7.org)]]
+
 
 *** How to ssh into a remote machine using a password?
 Run this ssh command in your terminal and enter your password when prompted for.
