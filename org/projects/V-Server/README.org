@@ -1,0 +1,14 @@
+:PROPERTIES:
+:ID:       15e26463-d5ac-4da8-bca8-b893b74e1d35
+:END:
+#+TITLE: README
+#+DATE: <2026-12-14 Mon>
+#+STARTUP: overview
+
+#+EXPORT_FILE_NAME: ../../../docs/projects/V-Server/00-README.md
+#+OPTIONS: H:4
+#+PANDOC_OPTIONS: toc:t standalone:t
+
+#+PROPERTY: header-args :eval never-export
+
+* V-Server Setup
