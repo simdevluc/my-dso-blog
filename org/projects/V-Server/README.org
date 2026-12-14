@@ -141,3 +141,11 @@ Open the address of your server in a browser to verify that the default nginx si
 Via a /gitconfig/, we can provide a default user name and email for git operations. On the server follow this /git/ guide to create a new global =.gitconfig= file.
 
 [[../../knowledge-base/git/gitconfig#how-to-add-a-global-gitconfig][How to add a global gitconfig?]]
+
+
+*** Generate an SSH key pair on the server
+To interact with GitHub from within your server we need to generate an SSH key on the server and add its public key to your GitHub account.
+
+For convenience reason, we should create a 'passphraseless' server key. See the /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-generate-a-key-pair][How to generate a key pair?]]

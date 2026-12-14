@@ -22,6 +22,8 @@ title: README
     - [Change the nginx start page](#change-the-nginx-start-page)
   - [Git Configuration](#git-configuration)
     - [Add a global gitconfig](#add-a-global-gitconfig)
+    - [Generate an SSH key pair on the
+      server](#generate-an-ssh-key-pair-on-the-server)
 
 # V-Server Setup
 
@@ -186,3 +188,14 @@ operations. On the server follow this *git* guide to create a new global
 
 [How to add a global
 gitconfig?](../../knowledge-base/git/gitconfig#how-to-add-a-global-gitconfig)
+
+### Generate an SSH key pair on the server
+
+To interact with GitHub from within your server we need to generate an
+SSH key on the server and add its public key to your GitHub account.
+
+For convenience reason, we should create a 'passphraseless' server key.
+See the *SSH* guide:
+
+[How to generate a key
+pair?](../../knowledge-base/Shell-Commands/ssh#how-to-generate-a-key-pair)
