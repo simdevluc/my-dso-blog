@@ -167,3 +167,9 @@ For easier handling, I recommend to add an identity for your GitHub SSH key to y
 Again, from within the home directory of the server follow this guide /SSH/ guide:
 
 [[../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-host-configuration][How to ssh into a remote machine using a host configuration?]]
+
+
+*** Verify your SSH key
+Follow this /SSH/ guide to test your SSH connection:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-verify-an-ssh-key][How to verify an SSH key?]]

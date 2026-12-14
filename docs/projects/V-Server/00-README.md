@@ -27,6 +27,7 @@ title: README
     - [Copy the public key to GitHub](#copy-the-public-key-to-github)
     - [Add a github identity to your SSH
       config](#add-a-github-identity-to-your-ssh-config)
+    - [Verify your SSH key](#verify-your-ssh-key)
 
 # V-Server Setup
 
@@ -225,3 +226,10 @@ the server follow this guide *SSH* guide:
 
 [How to ssh into a remote machine using a host
 configuration?](../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-host-configuration)
+
+### Verify your SSH key
+
+Follow this *SSH* guide to test your SSH connection:
+
+[How to verify an SSH
+key?](../../knowledge-base/Shell-Commands/ssh#how-to-verify-an-ssh-key)
