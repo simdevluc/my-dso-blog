@@ -18,6 +18,7 @@ title: README
     - [Define an alias for the ssh
       command](#define-an-alias-for-the-ssh-command)
   - [Web Server Configuration](#web-server-configuration)
+    - [Install the web server](#install-the-web-server)
 
 # V-Server Setup
 
@@ -110,3 +111,21 @@ alias?](../../knowledge-base/Shell-Commands/alias#how-to-define-an-alias)
 In our example we use [nginx](https://nginx.org/) as our web server. If
 you are new to nginx, I recommend to read their [Beginner’s
 Guide](https://nginx.org/en/docs/beginners_guide.html), first.
+
+### Install the web server
+
+To install the nginx web server see the *NGINX* guide:
+
+[How install NGINX on a Ubuntu
+server?](../../knowledge-base/Web-Servers/nginx#how-install-nginx-on-a-ubuntu-server)
+
+#### Check the status of the nginx server
+
+Use `systemctl` to check the status of the nginx service. See the
+*NGINX* guide:
+
+[How to check the
+status?](../../knowledge-base/Web-Servers/nginx#how-to-check-the-status)
+
+Open the address of your server in a browser to verify that the default
+nginx site is served.

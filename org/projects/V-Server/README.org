@@ -80,3 +80,15 @@ We can save some typing by creating an alias for our ssh command. See the /alias
 ** Web Server Configuration
 In our example we use [[https://nginx.org/][nginx]] as our web server.
 If you are new to nginx, I recommend to read their [[https://nginx.org/en/docs/beginners_guide.html][Beginner’s Guide]], first.
+
+*** Install the web server
+To install the nginx web server see the /NGINX/ guide:
+
+[[../../knowledge-base/Web-Servers/nginx#how-install-nginx-on-a-ubuntu-server][How install NGINX on a Ubuntu server?]]
+
+**** Check the status of the nginx server
+Use =systemctl= to check the status of the nginx service. See the /NGINX/ guide:
+
+[[../../knowledge-base/Web-Servers/nginx#how-to-check-the-status][How to check the status?]]
+
+Open the address of your server in a browser to verify that the default nginx site is served.
