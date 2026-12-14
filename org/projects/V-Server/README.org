@@ -133,3 +133,11 @@ Open the address of your server in a browser to verify that the default nginx si
 5. Verify the alternative server configuration:
 
    Open the server site in the web browser and add the =8081= port to the IP address.
+
+
+** Git Configuration
+
+*** Add a global gitconfig
+Via a /gitconfig/, we can provide a default user name and email for git operations. On the server follow this /git/ guide to create a new global =.gitconfig= file.
+
+[[../../knowledge-base/git/gitconfig#how-to-add-a-global-gitconfig][How to add a global gitconfig?]]

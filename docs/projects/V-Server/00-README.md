@@ -20,6 +20,8 @@ title: README
   - [Web Server Configuration](#web-server-configuration)
     - [Install the web server](#install-the-web-server)
     - [Change the nginx start page](#change-the-nginx-start-page)
+  - [Git Configuration](#git-configuration)
+    - [Add a global gitconfig](#add-a-global-gitconfig)
 
 # V-Server Setup
 
@@ -173,3 +175,14 @@ nginx site is served.
 
     Open the server site in the web browser and add the `8081` port to
     the IP address.
+
+## Git Configuration
+
+### Add a global gitconfig
+
+Via a *gitconfig*, we can provide a default user name and email for git
+operations. On the server follow this *git* guide to create a new global
+`.gitconfig` file.
+
+[How to add a global
+gitconfig?](../../knowledge-base/git/gitconfig#how-to-add-a-global-gitconfig)
