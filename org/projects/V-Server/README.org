@@ -1,0 +1,175 @@
+:PROPERTIES:
+:ID:       15e26463-d5ac-4da8-bca8-b893b74e1d35
+:END:
+#+TITLE: README
+#+DATE: <2026-12-14 Mon>
+#+STARTUP: overview
+
+#+EXPORT_FILE_NAME: ../../../docs/projects/V-Server/00-README.md
+#+OPTIONS: H:4
+#+PANDOC_OPTIONS: toc:t standalone:t
+
+#+PROPERTY: header-args :eval never-export
+
+* V-Server Setup
+This is a documentation for how to set up a virtual server on a cloud server instance.
+
+The checklist of the project can be found here:
+- [[https://docs.google.com/document/d/1naCSg9NHPYjdNHpeYESYe5h7Z_pYlT0B-07EITQlOLE/edit?tab=t.0#heading=h.v2ywqne0c4d4][Project: V-Server - Checklist]]
+
+** Prerequisites
+- Local Machine: macOS
+- Remote Machine: Ubuntu virtual server
+
+
+** SSH Configuration
+
+*** Generate an SSH Key Pair
+To generate a key see the /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/00-ssh.md#how-to-generate-a-key-pair][How to generate a key pair?]]
+
+
+*** Connect to the V-Server via password
+First, verify if we can ssh into the server via password.
+On how to ssh into a remote machine see the /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-password][How to ssh into a remote machine using a password?]]
+
+*Note*:
+To disconnect from the server use the =logout= or =exit= command.
+
+
+*** Copy the public key to the server
+To follow best practices we don't want to rely on a password when logging into our remote server.
+Therefore, we have to copy our public key to the server under the =~/.ssh/= directory.
+
+You can use the =ssh-copy-id= command for this. See /SSH/ Guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-copy-ones-public-key-to-a-remote-machine][How to copy one's public key to a remote machine?]]
+
+
+*** Log in via SSH key
+After you copied the public key to the remote server, you should now be able to ssh into the server without entering the login password. See /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-key][How to ssh into a remote machine using a key?]]
+
+Instead of the login password, you now have to enter the passphrase of your ssh key. To avoid this, you can add a host configuration. See /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-host-configuration][How to ssh into a remote machine using a host configuration?]]
+
+
+*** Disable login via password on the server
+❗Please, verify your login via ssh key, before disabling the password option on your remote machine.
+
+To disable password authentication see /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-disable-password-login-on-your-remote-machine][How to disable password login on your remote machine?]]
+
+To verify that login via password is no longer supported see /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-verify-that-password-authentication-is-disabled][How to verify that password authentication is disabled?]]
+
+
+*** Define an alias for the ssh command
+We can save some typing by creating an alias for our ssh command. See the /alias/ guide:
+
+[[../../knowledge-base/Shell-Commands/alias#how-to-define-an-alias][How to define an alias?]]
+
+
+** Web Server Configuration
+In our example we use [[https://nginx.org/][nginx]] as our web server.
+If you are new to nginx, I recommend to read their [[https://nginx.org/en/docs/beginners_guide.html][Beginner’s Guide]], first.
+
+*** Install the web server
+To install the nginx web server see the /NGINX/ guide:
+
+[[../../knowledge-base/Web-Servers/nginx#how-install-nginx-on-a-ubuntu-server][How install NGINX on a Ubuntu server?]]
+
+**** Check the status of the nginx server
+Use =systemctl= to check the status of the nginx service. See the /NGINX/ guide:
+
+[[../../knowledge-base/Web-Servers/nginx#how-to-check-the-status][How to check the status?]]
+
+Open the address of your server in a browser to verify that the default nginx site is served.
+
+
+*** Change the nginx start page
+
+1. Create an /alternatives/ directory under =/var/www= as sudo.
+
+   #+begin_src bash :results output
+   sudo mkdir /var/www/alternatives
+   #+end_src
+
+2. Then create an /alternate-index.html/ file inside the /alternatives/ directory.
+
+   #+begin_src bash :results output
+   sudo touch /var/www/alternatives/alternate-index.html
+   #+end_src
+
+3. Copy & paste this HTML code to the /alternate-index.html/ page
+
+   #+begin_src html
+   <!doctype html>
+   <html>
+     <head>
+       <meta charset="utf-8">
+       <title>Hello, Nginx!</title>
+     </head>
+     <body>
+       <h1>Hello, Nginx!</h1>
+       <p>I have just configured our Nginx web server on Ubuntun Server!</p>
+     </body>
+   </html>
+   #+end_src
+
+4. Enable the alternatives page.
+
+   To enable pages under nginx see the /NGINX/ guide:
+
+   [[../../knowledge-base/Web-Servers/nginx#how-to-enabledisable-pages][How to enable/disable pages?]]
+
+5. Verify the alternative server configuration:
+
+   Open the server site in the web browser and add the =8081= port to the IP address.
+
+
+** Git Configuration
+
+*** Add a global gitconfig
+Via a /gitconfig/, we can provide a default user name and email for git operations. On the server follow this /git/ guide to create a new global =.gitconfig= file.
+
+[[../../knowledge-base/git/gitconfig#how-to-add-a-global-gitconfig][How to add a global gitconfig?]]
+
+
+*** Generate an SSH key pair on the server
+To interact with GitHub from within your server we need to generate an SSH key on the server and add its public key to your GitHub account.
+
+For convenience reason, we should create a 'passphraseless' server key. See the /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-generate-a-key-pair][How to generate a key pair?]]
+
+
+*** Copy the public key to GitHub
+To copy your public key use the =cat= command to print your key to stdout.
+
+#+begin_src bash :results output :dir /rpc:dso-server:/home/simon-lucas/
+cat ~/.ssh/id_ed25519_github.pub
+#+end_src
+
+Add the key to your GitHub account following this guide.
+- [[https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account][Adding a new SSH key to your GitHub account (GitHub Doc)]]
+
+
+*** Add a github identity to your SSH config
+For easier handling, I recommend to add an identity for your GitHub SSH key to your SSH config file.
+Again, from within the home directory of the server follow this guide /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-host-configuration][How to ssh into a remote machine using a host configuration?]]
+
+
+*** Verify your SSH key
+Follow this /SSH/ guide to test your SSH connection:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-verify-an-ssh-key][How to verify an SSH key?]]

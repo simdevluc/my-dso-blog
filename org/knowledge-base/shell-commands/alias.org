@@ -1,0 +1,36 @@
+:PROPERTIES:
+:ID:       a5ab1f85-80e2-46b4-a78b-af119ea679e1
+:END:
+#+TITLE: Alias
+#+DATE: <2026-12-13 Sun>
+#+STARTUP: overview
+
+#+EXPORT_FILE_NAME: ../../docs/knowledge-base/shell-commands/00-alias.md
+#+OPTIONS: H:4
+#+PANDOC_OPTIONS: toc:t standalone:t toc-depth:4
+
+#+PROPERTY: header-args :eval never-export
+
+* Alias Command - How-To Guide
+
+** How to define an alias?
+To define an alias use this syntax =alias [alias-name[=string]...]=.
+Here is an example for an SSH command
+
+#+begin_src conf
+alias ssh-remote="ssh user@remote"
+#+end_src
+
+After =sourcing= the file where your alias has been defined, the shell will substitute =ssh-remote= with =ssh user@remote= when entering /ssh-remote/ in the terminal.
+Instead of sourcing, you can also just re-start the terminal.
+
+Depending on your shell, you define aliases in a file like:
+- =~/.zprofile=
+- =~/.zshrc=
+- =~/.bash_profile=
+- =~/.bashrc=
+- =~/.config/aliases/aliases=
+You should read the manual of your shell to figure out the best location for your aliases.
+
+*** Documentation
+- [[https://www.mankier.com/1p/alias][alias (mankier.com)]]

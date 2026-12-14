@@ -1,0 +1,54 @@
+:PROPERTIES:
+:ID:       87498907-040d-4c31-9988-134b5214241e
+:END:
+#+TITLE: gitconfig
+#+DATE: <2026-12-13 Sun>
+#+STARTUP: overview
+
+#+EXPORT_FILE_NAME: ../../docs/knowledge-base/git/00-gitconfig.md
+#+OPTIONS: H:4
+#+PANDOC_OPTIONS: toc:t standalone:t toc-depth:4
+
+#+PROPERTY: header-args :eval never-export
+
+* gitconfig - How-To Guide
+
+** How to add a global gitconfig?
+A global =gitconfig= allows you to set variables like /user.name/ and /user.email/ at a global scope which can be overridden in projects via a local gitconfig file.
+
+Here is script that creates a simple =.gitconfig= file in the user's home directory.
+
+#+begin_src bash :results output
+# changing into the home directory
+cd ~/
+
+# creating the config file
+touch .gitconfig
+
+# writing a simple configuration to .gitconfig
+cat > .gitconfig << 'EOF'
+[user]
+    name = <name>
+    email = <email>
+[init]
+    defaultBranch = main
+EOF
+
+# printing the config
+cat .gitconfig
+#+end_src
+
+To check your global git configuration run:
+
+#+begin_src bash :results output :dir /rpc:dso-server:/home/simon-lucas/
+git config --list
+#+end_src
+
+To see all available variables run:
+
+#+begin_src bash :results output
+git help --config
+#+end_src
+
+*** Documentation
+- [[https://www.mankier.com/1/git-config][git-config (mankier.com)]]
