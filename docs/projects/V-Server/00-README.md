@@ -19,6 +19,7 @@ title: README
       command](#define-an-alias-for-the-ssh-command)
   - [Web Server Configuration](#web-server-configuration)
     - [Install the web server](#install-the-web-server)
+    - [Change the nginx start page](#change-the-nginx-start-page)
 
 # V-Server Setup
 
@@ -129,3 +130,46 @@ status?](../../knowledge-base/Web-Servers/nginx#how-to-check-the-status)
 
 Open the address of your server in a browser to verify that the default
 nginx site is served.
+
+### Change the nginx start page
+
+1.  Create an *alternatives* directory under `/var/www` as sudo.
+
+    ``` bash
+    sudo mkdir /var/www/alternatives
+    ```
+
+2.  Then create an *alternate-index.html* file inside the *alternatives*
+    directory.
+
+    ``` bash
+    sudo touch /var/www/alternatives/alternate-index.html
+    ```
+
+3.  Copy & paste this HTML code to the *alternate-index.html* page
+
+    ``` html
+    <!doctype html>
+    <html>
+      <head>
+        <meta charset="utf-8">
+        <title>Hello, Nginx!</title>
+      </head>
+      <body>
+        <h1>Hello, Nginx!</h1>
+        <p>I have just configured our Nginx web server on Ubuntun Server!</p>
+      </body>
+    </html>
+    ```
+
+4.  Enable the alternatives page.
+
+    To enable pages under nginx see the *NGINX* guide:
+
+    [How to enable/disable
+    pages?](../../knowledge-base/Web-Servers/nginx#how-to-enabledisable-pages)
+
+5.  Verify the alternative server configuration:
+
+    Open the server site in the web browser and add the `8081` port to
+    the IP address.

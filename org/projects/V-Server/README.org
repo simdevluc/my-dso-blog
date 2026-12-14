@@ -92,3 +92,44 @@ Use =systemctl= to check the status of the nginx service. See the /NGINX/ guide:
 [[../../knowledge-base/Web-Servers/nginx#how-to-check-the-status][How to check the status?]]
 
 Open the address of your server in a browser to verify that the default nginx site is served.
+
+
+*** Change the nginx start page
+
+1. Create an /alternatives/ directory under =/var/www= as sudo.
+
+   #+begin_src bash :results output
+   sudo mkdir /var/www/alternatives
+   #+end_src
+
+2. Then create an /alternate-index.html/ file inside the /alternatives/ directory.
+
+   #+begin_src bash :results output
+   sudo touch /var/www/alternatives/alternate-index.html
+   #+end_src
+
+3. Copy & paste this HTML code to the /alternate-index.html/ page
+
+   #+begin_src html
+   <!doctype html>
+   <html>
+     <head>
+       <meta charset="utf-8">
+       <title>Hello, Nginx!</title>
+     </head>
+     <body>
+       <h1>Hello, Nginx!</h1>
+       <p>I have just configured our Nginx web server on Ubuntun Server!</p>
+     </body>
+   </html>
+   #+end_src
+
+4. Enable the alternatives page.
+
+   To enable pages under nginx see the /NGINX/ guide:
+
+   [[../../knowledge-base/Web-Servers/nginx#how-to-enabledisable-pages][How to enable/disable pages?]]
+
+5. Verify the alternative server configuration:
+
+   Open the server site in the web browser and add the =8081= port to the IP address.
