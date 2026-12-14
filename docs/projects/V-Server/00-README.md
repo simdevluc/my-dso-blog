@@ -17,6 +17,7 @@ title: README
       server](#disable-login-via-password-on-the-server)
     - [Define an alias for the ssh
       command](#define-an-alias-for-the-ssh-command)
+  - [Web Server Configuration](#web-server-configuration)
 
 # V-Server Setup
 
@@ -103,3 +104,9 @@ the *alias* guide:
 
 [How to define an
 alias?](../../knowledge-base/Shell-Commands/alias#how-to-define-an-alias)
+
+## Web Server Configuration
+
+In our example we use [nginx](https://nginx.org/) as our web server. If
+you are new to nginx, I recommend to read their [Beginner’s
+Guide](https://nginx.org/en/docs/beginners_guide.html), first.

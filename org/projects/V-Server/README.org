@@ -75,3 +75,8 @@ To verify that login via password is no longer supported see /SSH/ guide:
 We can save some typing by creating an alias for our ssh command. See the /alias/ guide:
 
 [[../../knowledge-base/Shell-Commands/alias#how-to-define-an-alias][How to define an alias?]]
+
+
+** Web Server Configuration
+In our example we use [[https://nginx.org/][nginx]] as our web server.
+If you are new to nginx, I recommend to read their [[https://nginx.org/en/docs/beginners_guide.html][Beginner’s Guide]], first.
