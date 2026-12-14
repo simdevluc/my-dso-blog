@@ -24,6 +24,7 @@ title: README
     - [Add a global gitconfig](#add-a-global-gitconfig)
     - [Generate an SSH key pair on the
       server](#generate-an-ssh-key-pair-on-the-server)
+    - [Copy the public key to GitHub](#copy-the-public-key-to-github)
 
 # V-Server Setup
 
@@ -199,3 +200,17 @@ See the *SSH* guide:
 
 [How to generate a key
 pair?](../../knowledge-base/Shell-Commands/ssh#how-to-generate-a-key-pair)
+
+### Copy the public key to GitHub
+
+To copy your public key use the `cat` command to print your key to
+stdout.
+
+``` bash
+cat ~/.ssh/id_ed25519_github.pub
+```
+
+Add the key to your GitHub account following this guide.
+
+- [Adding a new SSH key to your GitHub account (GitHub
+  Doc)](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)

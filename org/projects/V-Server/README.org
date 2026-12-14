@@ -149,3 +149,14 @@ To interact with GitHub from within your server we need to generate an SSH key o
 For convenience reason, we should create a 'passphraseless' server key. See the /SSH/ guide:
 
 [[../../knowledge-base/Shell-Commands/ssh#how-to-generate-a-key-pair][How to generate a key pair?]]
+
+
+*** Copy the public key to GitHub
+To copy your public key use the =cat= command to print your key to stdout.
+
+#+begin_src bash :results output :dir /rpc:dso-server:/home/simon-lucas/
+cat ~/.ssh/id_ed25519_github.pub
+#+end_src
+
+Add the key to your GitHub account following this guide.
+- [[https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account][Adding a new SSH key to your GitHub account (GitHub Doc)]]
