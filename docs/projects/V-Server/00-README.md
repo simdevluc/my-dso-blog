@@ -15,6 +15,8 @@ title: README
     - [Log in via SSH key](#log-in-via-ssh-key)
     - [Disable login via password on the
       server](#disable-login-via-password-on-the-server)
+    - [Define an alias for the ssh
+      command](#define-an-alias-for-the-ssh-command)
 
 # V-Server Setup
 
@@ -93,3 +95,11 @@ guide:
 
 [How to verify that password authentication is
 disabled?](../../knowledge-base/Shell-Commands/ssh#how-to-verify-that-password-authentication-is-disabled)
+
+### Define an alias for the ssh command
+
+We can save some typing by creating an alias for our ssh command. See
+the *alias* guide:
+
+[How to define an
+alias?](../../knowledge-base/Shell-Commands/alias#how-to-define-an-alias)

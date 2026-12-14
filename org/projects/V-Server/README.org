@@ -69,3 +69,9 @@ To disable password authentication see /SSH/ guide:
 To verify that login via password is no longer supported see /SSH/ guide:
 
 [[../../knowledge-base/Shell-Commands/ssh#how-to-verify-that-password-authentication-is-disabled][How to verify that password authentication is disabled?]]
+
+
+*** Define an alias for the ssh command
+We can save some typing by creating an alias for our ssh command. See the /alias/ guide:
+
+[[../../knowledge-base/Shell-Commands/alias#how-to-define-an-alias][How to define an alias?]]
