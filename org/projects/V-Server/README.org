@@ -12,3 +12,7 @@
 #+PROPERTY: header-args :eval never-export
 
 * V-Server Setup
+This is a documentation for how to set up a virtual server on a cloud server instance.
+
+The checklist of the project can be found here:
+- [[https://docs.google.com/document/d/1naCSg9NHPYjdNHpeYESYe5h7Z_pYlT0B-07EITQlOLE/edit?tab=t.0#heading=h.v2ywqne0c4d4][Project: V-Server - Checklist]]

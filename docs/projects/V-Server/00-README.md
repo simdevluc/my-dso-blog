@@ -7,3 +7,11 @@ title: README
 - [V-Server Setup](#v-server-setup)
 
 # V-Server Setup
+
+This is a documentation for how to set up a virtual server on a cloud
+server instance.
+
+The checklist of the project can be found here:
+
+- [Project: V-Server -
+  Checklist](https://docs.google.com/document/d/1naCSg9NHPYjdNHpeYESYe5h7Z_pYlT0B-07EITQlOLE/edit?tab=t.0#heading=h.v2ywqne0c4d4)
