@@ -6,6 +6,8 @@ title: README
 
 - [V-Server Setup](#v-server-setup)
   - [Prerequisites](#prerequisites)
+  - [SSH Configuration](#ssh-configuration)
+    - [Generate an SSH Key Pair](#generate-an-ssh-key-pair)
 
 # V-Server Setup
 
@@ -21,3 +23,12 @@ The checklist of the project can be found here:
 
 - Local Machine: macOS
 - Remote Machine: Ubuntu virtual server
+
+## SSH Configuration
+
+### Generate an SSH Key Pair
+
+To generate a key see the *SSH* guide:
+
+[How to generate a key
+pair?](../../knowledge-base/Shell-Commands/00-ssh.md#how-to-generate-a-key-pair)
