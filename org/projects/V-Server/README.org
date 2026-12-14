@@ -57,3 +57,15 @@ After you copied the public key to the remote server, you should now be able to 
 Instead of the login password, you now have to enter the passphrase of your ssh key. To avoid this, you can add a host configuration. See /SSH/ guide:
 
 [[../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-host-configuration][How to ssh into a remote machine using a host configuration?]]
+
+
+*** Disable login via password on the server
+❗Please, verify your login via ssh key, before disabling the password option on your remote machine.
+
+To disable password authentication see /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-disable-password-login-on-your-remote-machine][How to disable password login on your remote machine?]]
+
+To verify that login via password is no longer supported see /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-verify-that-password-authentication-is-disabled][How to verify that password authentication is disabled?]]

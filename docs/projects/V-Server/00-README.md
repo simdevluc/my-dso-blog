@@ -13,6 +13,8 @@ title: README
     - [Copy the public key to the
       server](#copy-the-public-key-to-the-server)
     - [Log in via SSH key](#log-in-via-ssh-key)
+    - [Disable login via password on the
+      server](#disable-login-via-password-on-the-server)
 
 # V-Server Setup
 
@@ -75,3 +77,19 @@ guide:
 
 [How to ssh into a remote machine using a host
 configuration?](../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-host-configuration)
+
+### Disable login via password on the server
+
+❗Please, verify your login via ssh key, before disabling the password
+option on your remote machine.
+
+To disable password authentication see *SSH* guide:
+
+[How to disable password login on your remote
+machine?](../../knowledge-base/Shell-Commands/ssh#how-to-disable-password-login-on-your-remote-machine)
+
+To verify that login via password is no longer supported see *SSH*
+guide:
+
+[How to verify that password authentication is
+disabled?](../../knowledge-base/Shell-Commands/ssh#how-to-verify-that-password-authentication-is-disabled)
