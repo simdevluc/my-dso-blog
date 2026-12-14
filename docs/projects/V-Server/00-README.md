@@ -8,6 +8,8 @@ title: README
   - [Prerequisites](#prerequisites)
   - [SSH Configuration](#ssh-configuration)
     - [Generate an SSH Key Pair](#generate-an-ssh-key-pair)
+    - [Connect to the V-Server via
+      password](#connect-to-the-v-server-via-password)
 
 # V-Server Setup
 
@@ -32,3 +34,14 @@ To generate a key see the *SSH* guide:
 
 [How to generate a key
 pair?](../../knowledge-base/Shell-Commands/00-ssh.md#how-to-generate-a-key-pair)
+
+### Connect to the V-Server via password
+
+First, verify if we can ssh into the server via password. On how to ssh
+into a remote machine see the *SSH* guide:
+
+[How to ssh into a remote machine using a
+password?](../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-password)
+
+**Note**: To disconnect from the server use the `logout` or `exit`
+command.
