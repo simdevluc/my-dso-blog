@@ -10,6 +10,8 @@ title: README
     - [Generate an SSH Key Pair](#generate-an-ssh-key-pair)
     - [Connect to the V-Server via
       password](#connect-to-the-v-server-via-password)
+    - [Copy the public key to the
+      server](#copy-the-public-key-to-the-server)
 
 # V-Server Setup
 
@@ -45,3 +47,14 @@ password?](../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-mach
 
 **Note**: To disconnect from the server use the `logout` or `exit`
 command.
+
+### Copy the public key to the server
+
+To follow best practices we don't want to rely on a password when
+logging into our remote server. Therefore, we have to copy our public
+key to the server under the `~/.ssh/` directory.
+
+You can use the `ssh-copy-id` command for this. See *SSH* Guide:
+
+[How to copy one's public key to a remote
+machine?](../../knowledge-base/Shell-Commands/ssh#how-to-copy-ones-public-key-to-a-remote-machine)
