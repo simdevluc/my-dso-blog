@@ -12,6 +12,7 @@ title: README
       password](#connect-to-the-v-server-via-password)
     - [Copy the public key to the
       server](#copy-the-public-key-to-the-server)
+    - [Log in via SSH key](#log-in-via-ssh-key)
 
 # V-Server Setup
 
@@ -58,3 +59,19 @@ You can use the `ssh-copy-id` command for this. See *SSH* Guide:
 
 [How to copy one's public key to a remote
 machine?](../../knowledge-base/Shell-Commands/ssh#how-to-copy-ones-public-key-to-a-remote-machine)
+
+### Log in via SSH key
+
+After you copied the public key to the remote server, you should now be
+able to ssh into the server without entering the login password. See
+*SSH* guide:
+
+[How to ssh into a remote machine using a
+key?](../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-key)
+
+Instead of the login password, you now have to enter the passphrase of
+your ssh key. To avoid this, you can add a host configuration. See *SSH*
+guide:
+
+[How to ssh into a remote machine using a host
+configuration?](../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-host-configuration)
