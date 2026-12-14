@@ -25,6 +25,8 @@ title: README
     - [Generate an SSH key pair on the
       server](#generate-an-ssh-key-pair-on-the-server)
     - [Copy the public key to GitHub](#copy-the-public-key-to-github)
+    - [Add a github identity to your SSH
+      config](#add-a-github-identity-to-your-ssh-config)
 
 # V-Server Setup
 
@@ -214,3 +216,12 @@ Add the key to your GitHub account following this guide.
 
 - [Adding a new SSH key to your GitHub account (GitHub
   Doc)](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+
+### Add a github identity to your SSH config
+
+For easier handling, I recommend to add an identity for your GitHub SSH
+key to your SSH config file. Again, from within the home directory of
+the server follow this guide *SSH* guide:
+
+[How to ssh into a remote machine using a host
+configuration?](../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-host-configuration)

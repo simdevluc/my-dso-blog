@@ -160,3 +160,10 @@ cat ~/.ssh/id_ed25519_github.pub
 
 Add the key to your GitHub account following this guide.
 - [[https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account][Adding a new SSH key to your GitHub account (GitHub Doc)]]
+
+
+*** Add a github identity to your SSH config
+For easier handling, I recommend to add an identity for your GitHub SSH key to your SSH config file.
+Again, from within the home directory of the server follow this guide /SSH/ guide:
+
+[[../../knowledge-base/Shell-Commands/ssh#how-to-ssh-into-a-remote-machine-using-a-host-configuration][How to ssh into a remote machine using a host configuration?]]
